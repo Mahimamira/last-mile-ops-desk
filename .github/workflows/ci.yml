@@ -1,0 +1,120 @@
+# CI: runs every test on every pull request and on every push to main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    name: Lint, unit tests, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx tsc --noEmit
+
+  api-tests:
+    name: API tests (Postman)
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build the app
+        working-directory: web
+        run: npm ci && npm run build
+      - name: Start the app and wait until it is healthy
+        working-directory: web
+        run: |
+          OPS_DB_PATH=/tmp/ci.db nohup npx next start -p 3221 > /tmp/app.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3221/api/health > /dev/null && exit 0
+            sleep 2
+          done
+          cat /tmp/app.log
+          exit 1
+      - name: Run the Postman collection
+        run: >
+          npx -y -p newman@6 -p newman-reporter-htmlextra newman run
+          qa/postman/LastMileOpsDesk.postman_collection.json
+          -e qa/postman/local.postman_environment.json
+          --working-dir qa/postman
+          -r cli,htmlextra --reporter-htmlextra-export postman-report.html
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: postman-report
+          path: postman-report.html
+
+  ui-tests:
+    name: UI tests (Selenium)
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Build the app
+        working-directory: web
+        run: npm ci && npm run build
+      - name: Start the app and wait until it is healthy
+        working-directory: web
+        run: |
+          OPS_DB_PATH=/tmp/ci.db nohup npx next start -p 3222 > /tmp/app.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3222/api/health > /dev/null && exit 0
+            sleep 2
+          done
+          cat /tmp/app.log
+          exit 1
+      - name: Run the Selenium tests
+        working-directory: qa/selenium
+        run: mvn -B -q clean test -DbaseUrl=http://localhost:3222
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: selenium-report
+          path: qa/selenium/target/surefire-reports
+
+  docker:
+    name: Docker image
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        run: docker build -t opsdesk web
+      - name: Run it and check it is healthy
+        run: |
+          docker run -d --name opsdesk -p 3000:3000 opsdesk
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/api/health && exit 0
+            sleep 2
+          done
+          docker logs opsdesk
+          exit 1
