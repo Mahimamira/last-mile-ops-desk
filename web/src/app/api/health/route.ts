@@ -8,5 +8,7 @@ export const GET = handle(async () => {
   return Response.json({
     ok: true, now: new Date().toISOString(), seeded_at: seeded?.value ?? null,
     counts: { orders: n("orders"), tickets: n("tickets"), documents: n("documents"), batches: n("batches"), recon_runs: n("recon_runs"), history_orders: n("history_orders") },
-  })
-})
+  
+}, { status: 500 })
+}
+)
