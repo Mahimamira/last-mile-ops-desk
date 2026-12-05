@@ -1,0 +1,9 @@
+# Files Docker must not copy into the image
+node_modules
+.next
+data/*.db
+data/*.db-shm
+data/*.db-wal
+.env*
+Dockerfile
+.dockerignore
