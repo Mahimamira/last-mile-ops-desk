@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Mile Ops Desk · Case study · Mahima Mira</title>
+<meta name="description" content="A back-office tool that turns every delivery problem into a ticket with an owner and a deadline: what it is, how it was built and how it was tested. Case study by Mahima Mira. All data simulated.">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --panel: #111113;
+    --card: #17171a;
+    --card-2: #1e1e22;
+    --line: #26262b;
+    --text: #d6d6d6;
+    --head: #ececee;
+    --white: #f5f5f5;
+    --muted: #a0a0a0;
+    --dim: #8a8a8f;
+    --accent: #a898f7;
+    --accent-soft: rgba(168, 152, 247, 0.14);
+    --accent-text: #cbc1fd;
+    --pink: #ef9fd3;
+    --amber: #f5c46b;
+    --green: #7ee2a8;
+    --w: 700px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font); font-size: 18px; line-height: 1.5; letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  strong, b { color: var(--head); font-weight: 700; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; color: var(--accent-text); }
+
+  /* nav */
+  .nav {
+    position: sticky; top: 0; z-index: 20; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; background: rgba(10, 10, 10, 0.72);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--head); font-size: 15px; font-weight: 600; }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: #17132e; font-size: 13px; font-weight: 700; letter-spacing: 0;
+  }
+  .nav-links { display: flex; gap: 32px; font-size: 15px; }
+  .nav-links a { color: var(--muted); text-decoration: none; transition: color .15s; }
+  .nav-links a:hover { color: var(--white); }
+
+  /* hero */
+  .hero { padding: 24px 32px 0; }
+  .hero-panel {
+    max-width: 1376px; margin: 0 auto; border-radius: 24px; overflow: hidden;
+    background:
+      radial-gradient(60% 55% at 50% 45%, rgba(168, 152, 247, 0.22), transparent 70%),
+      var(--panel);
+    border: 1px solid var(--line);
+    padding: 72px 48px 0; display: flex; justify-content: center;
+  }
+  .browser {
+    width: min(1040px, 100%); border-radius: 14px 14px 0 0; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.10); border-bottom: 0;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(168, 152, 247, 0.10);
+    background: #fff;
+  }
+  .browser-bar { height: 30px; background: #ecebf3; display: flex; align-items: center; gap: 7px; padding: 0 12px; }
+  .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #cfcbe0; }
+
+  /* title block */
+  .intro { max-width: 900px; margin: 0 auto; padding: 72px 24px 0; }
+  .project-line { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--dim); }
+  .project-line .app-icon {
+    width: 24px; height: 24px; border-radius: 6px; background: var(--accent); display: grid; place-items: center;
+  }
+  .project-line strong { font-weight: 600; }
+  h1 {
+    margin: 14px 0 0; font-size: 44px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: var(--muted);
+  }
+  h1 em { font-style: normal; color: var(--white); }
+
+  .glance { display: grid; grid-template-columns: 1fr 220px; gap: 48px; align-items: center; margin-top: 56px; }
+  .glance h3 { margin: 0 0 14px; font-size: 22px; font-weight: 600; color: var(--head); }
+  .glance p { margin: 0 0 14px; font-size: 16px; line-height: 1.6; }
+  .glance svg { width: 200px; height: auto; justify-self: center; }
+  .did { margin: 36px 0 0; padding: 26px 28px; border-radius: 16px; background: var(--card); }
+  .did h3 { margin: 0 0 14px; font-size: 18px; font-weight: 600; color: var(--head); }
+  .did ol { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.6; }
+  .did li { margin-bottom: 8px; }
+  .did li::marker { color: var(--accent); font-weight: 600; }
+
+  .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 56px; padding-top: 0; }
+  .meta h4 { margin: 0 0 10px; font-size: 16px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .meta h4::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
+  .meta p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--text); }
+
+  /* highlights */
+  .highlights { padding: 120px 32px 0; }
+  .hl-panel {
+    max-width: 1376px; margin: 0 auto; border-radius: 24px; background: var(--panel);
+    border: 1px solid var(--line); padding: 96px 48px 120px;
+  }
+  .hl-head { max-width: 868px; margin: 0 auto; }
+  .eyebrow-icon { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
+  .eyebrow-icon span { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+  .hl-head h2 { margin: 28px 0 0; font-size: 38px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; color: var(--white); }
+  .hl-head h2 span { color: var(--muted); display: block; }
+  .hl-head p { max-width: 680px; margin: 28px 0 0; font-size: 18px; color: var(--muted); }
+
+  .feature {
+    max-width: 1100px; margin: 140px auto 0; display: grid; grid-template-columns: 1.45fr 1fr;
+    gap: 72px; align-items: center;
+  }
+  .feature.flip { grid-template-columns: 1fr 1.45fr; }
+  .feature.flip .shot { order: 2; }
+  .shot {
+    border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); background: #faf9fe;
+  }
+  .shot a { display: block; }
+  .shot.narrow { max-width: 460px; margin: 0 auto; }
+  /* a tall side sheet: show its top (or bottom) part; the link opens the whole picture */
+  .crop img { width: 100%; height: 460px; object-fit: cover; object-position: top; }
+  .crop.bottom img { object-position: bottom; }
+  .crop.short img { height: 340px; }
+  .f-text h3 {
+    margin: 0 0 14px; font-size: 21px; font-weight: 600; color: var(--head);
+    border-left: 3px solid var(--bar, var(--accent)); padding-left: 12px; line-height: 1.2;
+  }
+  .f-text p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted); }
+  .f-text p b { color: var(--text); }
+  .f-text .src { margin-top: 14px; font-size: 13px; color: var(--dim); }
+
+  /* story column */
+  .story { padding: 160px 24px 40px; }
+  .col { max-width: var(--w); margin: 0 auto; }
+  .section { margin-top: 140px; }
+  .section:first-child { margin-top: 0; }
+  .label { margin: 0 0 12px; font-size: 20px; font-weight: 600; letter-spacing: -0.025em; color: var(--accent); }
+  h2.h { margin: 0; font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; color: var(--head); }
+  h2.h .hi { color: var(--accent); }
+  .rule { height: 1px; background: var(--line); margin: 32px 0 36px; }
+  .col p { margin: 0 0 24px; }
+  .col h3 { margin: 72px 0 20px; font-size: 24px; font-weight: 600; color: var(--head); letter-spacing: -0.01em; }
+
+  .figure { margin: 36px 0; }
+  .figure .shot { box-shadow: none; }
+  .figure figcaption, .cap { margin-top: 12px; font-size: 14px; color: var(--dim); text-align: center; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 36px 0; align-items: start; }
+  .pair .tag-ab { font-size: 14px; color: var(--dim); margin-top: 10px; text-align: center; }
+
+  .ask {
+    margin: 36px 0; padding: 36px 32px; border-radius: 16px; background: var(--card);
+    font-size: 24px; font-weight: 600; color: var(--white); text-align: center; letter-spacing: -0.01em;
+  }
+  .callout { margin: 32px 0; padding: 28px 30px; border-radius: 16px; background: var(--card); }
+  .callout > strong { display: block; margin-bottom: 12px; }
+  .callout ul, .callout ol { margin: 0; padding-left: 20px; }
+  .callout li { margin: 0 0 10px; }
+  .callout li:last-child { margin-bottom: 0; }
+
+  .stats { list-style: none; margin: 28px 0 0; padding: 0; }
+  .stats li { display: flex; gap: 14px; align-items: baseline; margin: 0 0 22px; }
+  .num {
+    flex: none; width: 20px; height: 20px; border-radius: 5px; background: #2a2a30; color: var(--muted);
+    font-size: 12px; font-weight: 600; display: inline-grid; place-items: center; transform: translateY(2px);
+  }
+
+  .principle { padding: 26px 28px; border-radius: 16px; background: var(--card); margin: 0 0 32px; }
+  .principle strong { font-size: 18px; }
+  .cards { display: grid; gap: 14px; margin: 32px 0 28px; padding: 18px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); }
+  .card {
+    position: relative; padding: 34px 28px; border-radius: 14px; background: var(--card-2);
+    color: var(--head); font-weight: 600; font-size: 17px;
+  }
+  .card small { display: block; margin-top: 8px; font-weight: 400; font-size: 15px; color: var(--muted); }
+  .card::after {
+    content: ""; position: absolute; top: 0; right: 26px; width: 14px; height: 20px; background: var(--mark);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  }
+
+  /* how I worked: numbered steps with what each one produced */
+  .steps { list-style: none; margin: 36px 0 0; padding: 0; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+  .steps li { position: relative; padding: 0 0 34px 52px; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps .n {
+    position: absolute; left: 0; top: 0; width: 31px; height: 31px; border-radius: 50%;
+    background: var(--card-2); border: 1px solid var(--line); color: var(--accent-text);
+    font-size: 13px; font-weight: 600; display: grid; place-items: center;
+  }
+  .steps b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .steps span.t { display: block; font-size: 16px; line-height: 1.6; color: var(--text); }
+  .steps span.out { display: block; margin-top: 8px; font-size: 14px; color: var(--dim); }
+
+  /* ticket life cycle */
+  .flow { margin: 32px 0; padding: 24px; border-radius: 16px; background: var(--card); display: grid; gap: 14px; }
+  .flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+  .st { padding: 5px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-weight: 600; white-space: nowrap; }
+  .st.ok { background: rgba(126, 226, 168, 0.12); color: var(--green); }
+  .st.warn { background: rgba(245, 196, 107, 0.13); color: var(--amber); }
+  .st.bad { background: rgba(239, 159, 211, 0.13); color: var(--pink); }
+  .ar { color: var(--dim); white-space: nowrap; }
+  .ar::before { content: "— "; } .ar::after { content: " →"; }
+
+  /* tables in the story column */
+  .tbl { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 15px; }
+  .tbl th { text-align: left; font-weight: 600; color: var(--head); padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--card); }
+  .tbl td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+  .tbl td:first-child { white-space: nowrap; color: var(--head); }
+  .tbl td.c { text-align: center; }
+
+  .explore-title { margin-top: 140px; font-size: 32px; font-weight: 600; color: var(--head); letter-spacing: -0.01em; }
+  .step { margin-top: 110px; }
+  .pill {
+    display: inline-block; margin: 0 0 16px; padding: 5px 10px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent-text); font-size: 12px; font-weight: 600;
+  }
+  .step h2 { margin: 0; font-size: 32px; line-height: 1.2; font-weight: 600; color: var(--head); letter-spacing: -0.01em; }
+  .step h4 { margin: 44px 0 14px; font-size: 19px; font-weight: 600; color: var(--head); }
+
+  .quote { margin: 36px 0; padding: 0 0 0 22px; border-left: 3px solid var(--accent); color: var(--head); font-size: 20px; font-weight: 500; }
+  .quote small { display: block; margin-top: 10px; font-size: 14px; color: var(--dim); font-weight: 400; }
+
+  .results { list-style: none; counter-reset: r; margin: 28px 0 0; padding: 0; }
+  .results > li { counter-increment: r; margin: 0 0 22px; display: flex; gap: 12px; }
+  .results > li::before { content: counter(r) "."; color: var(--accent); font-weight: 600; min-width: 18px; }
+
+  .retro-item { margin-top: 56px; }
+  .retro-item h4 { margin: 0 0 14px; font-size: 18px; font-weight: 600; color: var(--head); }
+  .closing { margin-top: 64px; padding: 26px 28px; border-radius: 16px; background: var(--card); color: var(--head); font-weight: 600; }
+  .closing ul { margin: 14px 0 0; padding-left: 20px; font-weight: 400; color: var(--text); }
+  .closing li { margin-bottom: 8px; }
+
+  .proof-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+  .proof-links a {
+    display: block; padding: 16px 18px; border-radius: 12px; background: var(--card); text-decoration: none;
+    border: 1px solid transparent; font-size: 15px; transition: border-color .15s;
+  }
+  .proof-links a:hover { border-color: var(--accent); }
+  .proof-links a b { display: block; margin-bottom: 2px; }
+  .proof-links a span { color: var(--dim); }
+
+  footer { margin-top: 160px; border-top: 1px solid var(--line); padding: 64px 32px 72px; }
+  .foot { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 32px; font-size: 14px; }
+  .foot h5 { margin: 0 0 14px; font-size: 12px; font-weight: 500; color: var(--dim); letter-spacing: 0.06em; text-transform: uppercase; }
+  .foot a { display: block; color: var(--text); text-decoration: none; margin-bottom: 10px; }
+  .foot a:hover { color: var(--white); }
+  .foot p { margin: 0 0 10px; color: var(--dim); line-height: 1.6; }
+
+  @media (max-width: 960px) {
+    .nav { padding: 0 18px; } .nav-links { gap: 18px; font-size: 14px; }
+    .hero, .highlights { padding-left: 12px; padding-right: 12px; }
+    .hero-panel { padding: 40px 16px 0; }
+    h1 { font-size: 32px; }
+    .glance { grid-template-columns: 1fr; gap: 24px; } .glance svg { width: 150px; }
+    .meta { grid-template-columns: 1fr 1fr; }
+    .hl-panel { padding: 56px 20px 72px; }
+    .hl-head h2 { font-size: 28px; }
+    .feature, .feature.flip { grid-template-columns: 1fr; gap: 28px; margin-top: 80px; }
+    .feature.flip .shot { order: 0; }
+    .pair, .proof-links { grid-template-columns: 1fr; }
+    h2.h, .step h2, .explore-title { font-size: 26px; }
+    .foot { grid-template-columns: 1fr 1fr; }
+    .tbl { font-size: 13px; } .tbl td:first-child { white-space: normal; }
+    .crop img { height: 380px; }
+  }
+  @media (max-width: 560px) { .nav-links a:nth-child(n+3) { display: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top"><span class="logo-mark">MM</span>Mahima Mira</a>
+  <div class="nav-links">
+    <a href="#highlights">Highlights</a>
+    <a href="#process">Process</a>
+    <a href="#testing">Testing</a>
+    <a href="#result">Result</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-panel">
+    <div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i></div>
+      <img src="images/01-overview-top.png" width="1440" height="900"
+           alt="The Overview page of Last Mile Ops Desk: eight numbers for the shift and the list of tickets that are already late">
+    </div>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="project-line">
+    <span class="app-icon" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17132e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+    </span>
+    <strong style="color:var(--head)">Last Mile Ops Desk</strong> · portfolio project, simulated data
+  </div>
+  <h1>Turning every delivery problem into <em>a ticket someone has to close</em></h1>
+
+  <div class="glance">
+    <div>
+      <h3>At-A-Glance</h3>
+      <p>
+        An online seller ships thousands of orders through several couriers. Things go wrong after an order is
+        placed: a bad address in the seller's file, a parcel that misses its delivery date, an invoice with the
+        wrong amount, COD cash the courier never pays back. Usually the ops team finds out late, from a customer or a
+        spreadsheet.
+      </p>
+      <p>
+        Last Mile Ops Desk is a web app for that team. It runs four checks, and <strong>every problem it finds becomes
+        a ticket</strong> with an owner, a deadline and a record of who did what. Large amounts need a second person
+        to approve.
+      </p>
+    </div>
+    <svg viewBox="0 0 200 200" role="img" aria-label="A parcel">
+      <defs>
+        <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8d0ff"/><stop offset="1" stop-color="#b3a6f8"/></linearGradient>
+        <linearGradient id="left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c8cf2"/><stop offset="1" stop-color="#7d6ce0"/></linearGradient>
+        <linearGradient id="right" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e6de0"/><stop offset="1" stop-color="#5d4dc0"/></linearGradient>
+      </defs>
+      <ellipse cx="100" cy="176" rx="70" ry="10" fill="#000" opacity=".45"/>
+      <path d="M100 30 170 62 100 94 30 62z" fill="url(#top)"/>
+      <path d="M30 62 100 94v76L30 138z" fill="url(#left)"/>
+      <path d="M170 62 100 94v76l70-32z" fill="url(#right)"/>
+      <path d="M65 46 135 78v26l-12 5V83L53 51z" fill="#f5c46b"/>
+      <path d="M123 109v-26l12-5v26z" fill="#d9a548"/>
+      <rect x="42" y="104" width="34" height="16" rx="2" transform="skewY(24.5) translate(0 -30)" fill="#efeaff" opacity=".9"/>
+    </svg>
+  </div>
+
+  <div class="did">
+    <h3>What I did</h3>
+    <ol>
+      <li>Analysed a year of order history (5,941 simulated orders) with SQL to find where deliveries go wrong.</li>
+      <li>Wrote the rules and the process down: 12 checks for the seller's file, delivery promises (SLA), ticket
+        deadlines (TAT), the ticket life cycle, maker-checker, an SOP and five process flows.</li>
+      <li>Built the web app: eight screens and an API, using the same numbers as the written rules.</li>
+      <li>Planned and ran the testing: a test plan, 11 scenarios and 97 test cases, run by hand and automated with
+        Postman, Selenium and Vitest.</li>
+      <li>Found, reported and fixed 17 bugs, each with a test that guards it.</li>
+    </ol>
+  </div>
+
+  <div class="meta">
+    <div><h4>My Role</h4><p>Solo. Analysis, rules and process, the web app, test planning and testing.</p></div>
+    <div><h4>Team</h4><p>Just me</p></div>
+    <div><h4>Timeline</h4><p>Chennai<br>December 2026</p></div>
+    <div><h4>Tools</h4><p>SQL, Next.js, SQLite, shadcn/ui, Tesseract OCR, Postman + Newman, Selenium + Java + TestNG, Vitest</p></div>
+  </div>
+</section>
+
+<section class="highlights" id="highlights">
+  <div class="hl-panel">
+    <div class="hl-head">
+      <div class="eyebrow-icon"><span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="#17132e"><path d="m12 2 2.9 6.9L22 9.8l-5.4 4.7L18.2 22 12 18.3 5.8 22l1.6-7.5L2 9.8l7.1-.9z"/></svg></span>HIGHLIGHTS</div>
+      <h2>One work queue, fed by four checks:<span>caught early, owned and logged</span></h2>
+      <p>The desk checks the seller's file before anything ships, watches every delivery promise, reads COD invoices
+        and matches the courier's COD payments line by line. Each picture below is the part of the app it describes.</p>
+    </div>
+
+    <div class="feature">
+      <div class="shot"><a href="images/w-upload-why-held.png"><img loading="lazy" src="images/w-upload-why-held.png" alt="'Why rows were held' card: the 12 rules R01 to R12, why each one matters, and how many rows broke it"></a></div>
+      <div class="f-text">
+        <h3>Check the File Before It Ships</h3>
+        <p>Every row of the seller's daily file is checked against <b>12 rules</b>: missing fields, duplicate order IDs,
+          a pincode from another city, COD over ₹50,000 and more. Safe things are fixed automatically ("Calcutta" →
+          Kolkata). You see the report first; <b>nothing is saved until you click Save.</b></p>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="shot"><a href="images/w-queue.png"><img loading="lazy" src="images/w-queue.png" alt="The work queue: tabs for Open, Mine, Unassigned, Overdue, Needs approval and Resolved, and a table of tickets with priority, owner, due time and value"></a></div>
+      <div class="f-text" style="--bar: var(--pink)">
+        <h3>One Queue, One Owner</h3>
+        <p>Every problem from every check lands in one table. Each ticket has an owner, a priority and a deadline:
+          <b>P1 in 4 hours, P2 in 24, P3 in 48.</b> Tabs split it into Mine, Unassigned, Overdue and Needs approval.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="shot crop"><a href="images/w-maker-pending-approval.png"><img loading="lazy" src="images/w-maker-pending-approval.png" alt="Ticket TKT-1073 in Pending approval: value ₹17,919, needs team lead approval"></a></div>
+      <div class="f-text">
+        <h3>Two People for Big Amounts</h3>
+        <p>A ticket worth <b>₹10,000 or more</b> goes to the team lead after it is resolved. Nobody can approve their
+          own work, and both steps stay in the ticket's history.</p>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="shot"><a href="images/w-ocr-compare-mismatch.png"><img loading="lazy" src="images/w-ocr-compare-mismatch.png" alt="OCR comparison: the order says ORD-500578, the invoice says ORD-500571; name and amount match"></a></div>
+      <div class="f-text" style="--bar: var(--amber)">
+        <h3>Read the Invoice</h3>
+        <p>COD orders above ₹3,000 wait for the seller's invoice. <b>OCR reads the order number, the name and the
+          amount</b> from the image and compares them with the order. Any difference opens a ticket.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="shot"><a href="images/w-recon-lines.png"><img loading="lazy" src="images/w-recon-lines.png" alt="Reconciliation lines: excess paid, not remitted, short paid and unknown AWB, each with a ticket"></a></div>
+      <div class="f-text" style="--bar: var(--amber)">
+        <h3>Every Rupee Back</h3>
+        <p>The courier's payment file is matched against our delivered COD orders by tracking number, within ±₹1.
+          <b>Short paid, paid too much, not paid, or not our parcel</b>: each one becomes a ticket with the amount.</p>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="shot crop short"><a href="images/w-reports-audit.png"><img loading="lazy" src="images/w-reports-audit.png" alt="Audit trail: every action with the time, the person, the action and what it was on"></a></div>
+      <div class="f-text" style="--bar: var(--pink)">
+        <h3>A Record of Who Did What</h3>
+        <p>Every upload, check, assignment, resolution and approval is written to an <b>audit trail</b> with the
+          person and the time. Daily reports (open tickets, courier scorecard, audit) download as CSV.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="story">
+  <div class="col">
+
+    <section class="section" id="discover">
+      <p class="label">DISCOVER</p>
+      <h2 class="h">Where Deliveries Go Wrong</h2>
+      <div class="rule"></div>
+      <p>Before building anything, I looked at a year of order history for an Indian online seller: 2025, 5,941
+        orders, simulated. I wrote 15 SQL queries to see where orders go wrong after they are placed, and how often.
+        The findings are inside the app on an Insights page.</p>
+      <figure class="figure">
+        <div class="shot"><a href="images/w-insights-findings.png"><img loading="lazy" src="images/w-insights-findings.png" alt="Findings card: India Post late on 63.2% of orders, BlueDart 12.1%; East region worst; festive weeks 61.3% late against 15.5%"></a></div>
+        <figcaption>The findings card on the Insights page. Each line is a query in <code>sql/queries.sql</code>.</figcaption>
+      </figure>
+      <div class="pair">
+        <div><div class="shot"><a href="images/w-insights-couriers.png"><img loading="lazy" src="images/w-insights-couriers.png" alt="Chart: late deliveries by courier"></a></div><p class="tag-ab">Late deliveries by courier</p></div>
+        <div><div class="shot"><a href="images/w-insights-regions.png"><img loading="lazy" src="images/w-insights-regions.png" alt="Chart: late deliveries by region"></a></div><p class="tag-ab">Late deliveries by region</p></div>
+      </div>
+      <p><strong>Most orders are fine.</strong> The ones that are not cost money and customers: a parcel sent to the
+        wrong address, a delivery that misses its promised date, COD cash that the courier collects and never fully
+        pays back.</p>
+      <p>But the real question was,</p>
+      <div class="ask">"Does anyone check every order, every day?"</div>
+    </section>
+
+    <section class="section" id="problem">
+      <p class="label">PROBLEM SPACE</p>
+      <h2 class="h">Short Answer is… <span class="hi">No.</span></h2>
+      <div class="rule"></div>
+      <p>The numbers showed how much slips through when nobody does:</p>
+      <ul class="stats">
+        <li><span class="num">1</span><span><strong>27%</strong> of orders that reached the customer arrived after the promised date.</span></li>
+        <li><span class="num">2</span><span><strong>61.3%</strong> were late in festive weeks, against 15.5% in normal weeks.</span></li>
+        <li><span class="num">3</span><span><strong>63.2%</strong> of India Post's orders were late. The best courier, BlueDart, was late on 12.1%.</span></li>
+        <li><span class="num">4</span><span><strong>2.7×</strong>: COD orders were cancelled 7.7% of the time, prepaid orders 2.9%.</span></li>
+        <li><span class="num">5</span><span><strong>3.07 / 5</strong> was the average rating of a late order. On-time orders got 4.19.</span></li>
+      </ul>
+
+      <h3>Beyond the Numbers</h3>
+      <p>Knowing that India Post is late does not fix anything on a given morning. So I compared the numbers with what
+        the operations job descriptions I was applying to ask for: <strong>SLA and TAT tracking, reconciliation, MIS
+        reports and SOPs.</strong></p>
+      <p>That narrowed it down to two problems.</p>
+      <div class="callout">
+        <ul>
+          <li><strong>Found too late.</strong> A bad row is found after the parcel ships. A late order is found when the
+            customer calls. A COD gap is found at month end, if at all.</li>
+          <li><strong>No proof.</strong> A spreadsheet does not say who changed a row, who decided a ₹45,000 problem was
+            solved, or whether anyone checked their work.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="label">HYPOTHESIS</p>
+      <h2 class="h">Core Principle</h2>
+      <div class="rule"></div>
+      <div class="principle"><strong>Nothing Gets Lost</strong></div>
+      <p>An ops team is busy and works in shifts. If a problem can sit in a file without an owner, it will. My goal was
+        that every problem the desk finds has a clear next step and a person responsible for it, and that anyone can
+        see later what happened.</p>
+      <p>To get there, I worked from three rules:</p>
+      <div class="cards">
+        <div class="card" style="--mark: var(--accent)">01. Catch It Before It Ships<small>Check the file and the invoice before money or parcels move.</small></div>
+        <div class="card" style="--mark: var(--pink)">02. Give Every Problem an Owner and a Deadline<small>One queue. A priority decides the deadline.</small></div>
+        <div class="card" style="--mark: var(--amber)">03. Make Big Money Need Two People<small>Maker-checker for ₹10,000 or more, and a log of every action.</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <p class="label">PROCESS</p>
+      <h2 class="h">How I Worked, From Start to End</h2>
+      <div class="rule"></div>
+      <p>The work went in this order. Each step left a file behind, so anyone can check it.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><b>Analyse</b>
+          <span class="t">Fifteen SQL queries over the 2025 history and the live desk data: late rates by courier,
+            region and month, COD cash still with couriers, team workload, data-quality checks.</span>
+          <span class="out"><code>sql/queries.sql</code>, <code>sql/results.md</code></span></li>
+        <li><span class="n">2</span><b>Write the rules down</b>
+          <span class="t">The delivery promise (5 days metro, 7 days tier-2), ticket deadlines by priority, the 12 file
+            rules, the ₹10,000 approval limit, the ±₹1 matching tolerance. Exact numbers, in one place.</span>
+          <span class="out"><code>process/sla-and-tat.md</code></span></li>
+        <li><span class="n">3</span><b>Design the process</b>
+          <span class="t">Who does what (agent, team lead), the ticket life cycle, the reason codes for closing a
+            ticket, and step-by-step procedures for the start of a shift, each kind of problem, and the end of a shift.
+            Five flow diagrams.</span>
+          <span class="out"><code>process/sop.md</code>, <code>process/flows.md</code></span></li>
+        <li><span class="n">4</span><b>Build</b>
+          <span class="t">A web app with eight screens and an API. The main limits
+            from step 2 (₹10,000, ₹50,000, ₹3,000, the deadlines) sit in one place in the code, so the app, the SOP and
+            the tests use the same numbers.</span>
+          <span class="out"><code>web/</code> (Next.js, SQLite, shadcn/ui, Tesseract OCR)</span></li>
+        <li><span class="n">5</span><b>Plan the testing</b>
+          <span class="t">A test plan (scope, approach, entry and exit criteria), 11 real-life scenarios, 97 test cases
+            and a matrix that links each of the 13 requirements to its tests.</span>
+          <span class="out"><code>qa/test-plan.md</code>, <code>qa/test-scenarios.md</code>, <code>qa/test-cases.csv</code>, <code>qa/traceability-matrix.md</code></span></li>
+        <li><span class="n">6</span><b>Test by hand, then automate</b>
+          <span class="t">38 of the cases were run by hand in the browser. Then API tests in Postman, UI tests in
+            Selenium and code tests in Vitest. Details in the Testing section below.</span>
+          <span class="out"><code>qa/postman/</code>, <code>qa/selenium/</code>, <code>web/tests/</code></span></li>
+        <li><span class="n">7</span><b>Report, fix, guard</b>
+          <span class="t">Every bug got a report: steps, expected, actual, cause, fix and the test that now stops it
+            from coming back. The reports are also a CSV that can be imported into Jira.</span>
+          <span class="out"><code>qa/bug-reports.md</code>, <code>qa/jira-import.csv</code></span></li>
+        <li><span class="n">8</span><b>Record the proof</b>
+          <span class="t">A Selenium script clicks through every flow on a fresh database and saves the pictures used
+            on this page. The SQL checks are run on that same database.</span>
+          <span class="out"><code>proof/</code></span></li>
+      </ol>
+
+      <h3>The Ticket Life Cycle</h3>
+      <p>This is the core of the process. Every problem from every check follows the same path, and the app refuses
+        any step that is not on it.</p>
+      <div class="flow" role="img" aria-label="Ticket life cycle">
+        <div class="flow-row"><span class="st">Open</span><span class="ar">start</span><span class="st">In progress</span><span class="ar">resolve, under ₹10,000</span><span class="st ok">Resolved</span></div>
+        <div class="flow-row"><span class="st">In progress</span><span class="ar">resolve, ₹10,000 or more</span><span class="st warn">Pending approval</span><span class="ar">team lead approves</span><span class="st ok">Resolved</span></div>
+        <div class="flow-row"><span class="st warn">Pending approval</span><span class="ar">sent back, with a reason</span><span class="st">In progress</span></div>
+        <div class="flow-row"><span class="st">Open or In progress</span><span class="ar">escalate, with a reason</span><span class="st bad">Escalated: P1, due in 4 h</span><span class="ar">start</span><span class="st">In progress</span></div>
+      </div>
+      <p>To resolve a ticket you pick a <strong>reason code</strong> from a fixed list and write a <strong>note of at
+        least 10 characters</strong>: "UTR 4471 received for ₹500", not "done". A resolved ticket cannot be reopened.
+        Every step is written to the audit trail.</p>
+
+      <p class="explore-title">Exploration</p>
+      <p>How each part works, what it looks like, and what testing changed.</p>
+
+      <div class="step">
+        <span class="pill">Catch it early</span>
+        <h2>01. Checking the File Before Saving It</h2>
+        <div class="rule"></div>
+        <p>The seller sends a daily order file. My first question was what to do with a row that is slightly wrong.</p>
+        <div class="callout">
+          <strong>Fix it or hold it?</strong>
+          <ul>
+            <li>Some mistakes only change the format, not the meaning: "Calcutta", "05-Dec-2026", "₹1,299.00".</li>
+            <li>Others change where a parcel goes or how much cash is collected: a pincode from another city, the same
+              order twice, COD over ₹50,000.</li>
+          </ul>
+        </div>
+        <p>So the desk <strong>fixes the first kind automatically and records each fix</strong>, and <strong>holds the
+          second kind</strong> as a ticket that names the row and the rule. Clicking Check shows this report; nothing
+          is saved yet.</p>
+        <figure class="figure">
+          <div class="shot"><a href="images/w-upload-report.png"><img loading="lazy" src="images/w-upload-report.png" alt="File check summary: 52 rows, 40 accepted, 12 held back, 24 fixed automatically"></a></div>
+          <figcaption>Today's sample file: 52 rows, 40 accepted, 12 held, 24 fixed automatically.</figcaption>
+        </figure>
+        <figure class="figure">
+          <div class="shot"><a href="images/w-upload-rows.png"><img loading="lazy" src="images/w-upload-rows.png" alt="Row by row table: each row's result, the rule it broke and what was fixed"></a></div>
+          <figcaption>Row by row: what was fixed, what was held and why. After Save, each held row is a P2 ticket.</figcaption>
+        </figure>
+        <p>Then testing found the worst bug of the project. I uploaded the file at <strong>3:44 in the morning</strong>
+          and all 52 rows were held as "date in the future". The check used the UTC date, which in India is still
+          yesterday until 5:30 am. A night-shift upload would have stopped every order.</p>
+        <p>It now uses the Indian date, and a test runs the check at 3:30 am IST.</p>
+      </div>
+
+      <div class="step">
+        <span class="pill">Owner and deadline</span>
+        <h2>02. Deadlines by Priority</h2>
+        <div class="rule"></div>
+        <p>Every order has a delivery promise: <strong>5 days for metro cities, 7 for tier-2.</strong> The desk checks
+          every undelivered order. Due within 24 hours: an "at risk" ticket. Past the promise: a "breached" ticket.</p>
+        <p>Each ticket gets a deadline from its priority: <strong>P1 in 4 hours, P2 in 24, P3 in 48.</strong> The
+          overview lists the late ones first.</p>
+        <figure class="figure">
+          <div class="shot"><a href="images/w-overview-attention.png"><img loading="lazy" src="images/w-overview-attention.png" alt="Needs attention now: overdue P1 tickets first, each with how late it is"></a></div>
+          <figcaption>"Needs attention now" on the overview: overdue first, then by priority and due time.</figcaption>
+        </figure>
+        <p>Opening a ticket shows what is wrong, the deadline, the order behind it and its history.</p>
+        <figure class="figure">
+          <div class="shot narrow crop"><a href="images/w-ticket-overdue.png"><img loading="lazy" src="images/w-ticket-overdue.png" alt="An overdue ticket: what is wrong, owner, deadline in red, value and history"></a></div>
+          <figcaption>An overdue ticket. Click to see the whole sheet, down to its history.</figcaption>
+        </figure>
+        <p>Testing changed one rule here: an escalated ticket became P1 but kept its old 24-hour deadline. Now
+          escalating sets the deadline to 4 hours from then (or keeps the old one if it is sooner).</p>
+      </div>
+
+      <div class="step">
+        <span class="pill">Two people</span>
+        <h2>03. Two People for ₹10,000 or More</h2>
+        <div class="rule"></div>
+        <p>When an agent resolves a ticket worth ₹10,000 or more, it goes to <strong>Pending approval</strong>, not
+          Resolved. The team lead reads the note and approves it or sends it back.</p>
+        <div class="pair">
+          <div><div class="shot crop"><a href="images/w-maker-pending-approval.png"><img loading="lazy" src="images/w-maker-pending-approval.png" alt="Agent view: TKT-1073, ₹17,919, Pending approval"></a></div><p class="tag-ab">A) Mahima R resolves TKT-1073 (₹17,919): pending</p></div>
+          <div><div class="shot crop bottom"><a href="images/w-checker-approved.png"><img loading="lazy" src="images/w-checker-approved.png" alt="Team lead view: the same ticket Resolved, with Done by and Approved by in the history"></a></div><p class="tag-ab">B) Divya N (team lead) approves: both steps in the history</p></div>
+        </div>
+        <p>Two details came from testing.</p>
+        <div class="callout">
+          <ul>
+            <li><strong>"₹10,000 or more", not "above ₹10,000".</strong> A ticket of exactly ₹10,000 has to be checked.
+              I wrote the rule down exactly and added a test for ₹10,000 and for ₹9,999.99.</li>
+            <li><strong>No Approve button on your own work.</strong> The Selenium suite found that the team lead saw an
+              Approve button on a ticket she had resolved herself. The server refused the click, but the screen offered
+              an action that could never work. The button is now hidden, with a note explaining why.</li>
+          </ul>
+        </div>
+        <figure class="figure">
+          <div class="shot narrow crop bottom short"><a href="images/w-checker-own-resolution.png"><img loading="lazy" src="images/w-checker-own-resolution.png" alt="The team lead resolved a ₹19,849 ticket herself: no Approve button, and a note saying another checker has to approve it"></a></div>
+          <figcaption>The team lead resolved TKT-1085 herself: no Approve button, and the reason is shown.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <span class="pill">Evidence</span>
+        <h2>04. Reading the Invoice with OCR</h2>
+        <div class="rule"></div>
+        <p>On a COD order, a wrong invoice means the courier collects the wrong amount at the door. So COD orders above
+          ₹3,000 wait for the seller's invoice. Tesseract OCR reads the order number, the customer name and the amount
+          from the image, and the desk compares each one with the order.</p>
+        <div class="pair">
+          <div><div class="shot"><a href="images/w-ocr-invoice-mismatch.png"><img loading="lazy" src="images/w-ocr-invoice-mismatch.png" alt="The invoice image for DOC-0006: Order Ref ORD-500571"></a></div><p class="tag-ab">A) The invoice the seller sent</p></div>
+          <div><div class="shot"><a href="images/w-ocr-compare-mismatch.png"><img loading="lazy" src="images/w-ocr-compare-mismatch.png" alt="Comparison: order reference does not match; name and amount match; ticket TKT-1105 raised"></a></div><p class="tag-ab">B) What OCR read, compared with the order</p></div>
+        </div>
+        <p>Here the invoice attached to ORD-500578 says <strong>ORD-500571</strong>. The name and the amount match, but
+          the order number does not, so the document is marked Mismatch and ticket TKT-1105 asks the seller for a
+          corrected invoice. When all three match, the invoice is Verified and the order can be packed.</p>
+        <p>This screen also had a bug that nobody noticed until the screenshots for this page were taken: the sheet was
+          only 384 px wide and the "Invoice says" column was cut off. More on that in the Testing section.</p>
+      </div>
+
+      <div class="step">
+        <span class="pill">Money</span>
+        <h2>05. Matching the COD Cash</h2>
+        <div class="rule"></div>
+        <p>The courier collects COD cash at the door and pays it to the seller a few days later, with a file listing
+          each parcel. The desk matches every line to our delivered COD orders by tracking number.</p>
+        <p>A difference of up to <strong>±₹1</strong> counts as a match, because couriers round (₹1,299 for ₹1,299.40).
+          Anything more is a real gap.</p>
+        <figure class="figure">
+          <div class="shot"><a href="images/w-recon-summary.png"><img loading="lazy" src="images/w-recon-summary.png" alt="Reconciliation summary: ₹1,12,450 collected, ₹90,742 paid, ₹21,708 gap, 9 problem lines"></a></div>
+          <figcaption>Today's courier file: 34 lines, 29 matched, ₹21,708 still owed. Nine problem lines, nine tickets.</figcaption>
+        </figure>
+        <p>Checking a filter by hand, I found a courier line that <strong>"paid" minus ₹311</strong> on a ₹389 order. The
+          sample generator had no floor, and the matcher accepted negative amounts. Now a file with a negative or
+          missing amount is refused, and the error names the line. I put the old code back to confirm the new tests
+          fail on it.</p>
+      </div>
+
+      <div class="step">
+        <span class="pill">MIS</span>
+        <h2>06. One Screen for the Start of a Shift</h2>
+        <div class="rule"></div>
+        <p>The team lead's first question every morning is "how bad is it today?". The overview answers it with eight
+          numbers. Each one says how it is counted, so nobody has to guess.</p>
+        <figure class="figure">
+          <div class="shot"><a href="images/w-overview-kpis.png"><img loading="lazy" src="images/w-overview-kpis.png" alt="Eight overview numbers: on-time %, orders past promise, open tickets, time to resolve, COD with couriers, invoice holds, orders today, waiting for approval"></a></div>
+          <figcaption>The eight numbers, with the rule behind each one written under it.</figcaption>
+        </figure>
+        <div class="pair">
+          <div><div class="shot"><a href="images/w-overview-courier-scorecard.png"><img loading="lazy" src="images/w-overview-courier-scorecard.png" alt="Courier scorecard for the last 14 days"></a></div><p class="tag-ab">Courier scorecard, 14 days</p></div>
+          <div><div class="shot"><a href="images/w-overview-team.png"><img loading="lazy" src="images/w-overview-team.png" alt="Team table: tickets closed and time taken per person"></a></div><p class="tag-ab">Team, 7 days</p></div>
+        </div>
+        <p>The same numbers download as CSV reports for the daily MIS: open tickets, courier scorecard and the audit
+          trail.</p>
+        <figure class="figure">
+          <div class="shot"><a href="images/w-reports-downloads.png"><img loading="lazy" src="images/w-reports-downloads.png" alt="Three report cards with CSV and JSON download links"></a></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="testing">
+      <p class="label">TESTING</p>
+      <h2 class="h">How I Tested It, Step by Step</h2>
+      <div class="rule"></div>
+      <p>The tool has not been used by a real ops team, so I can't show time saved or money recovered. What I can show
+        is that it does what the rules say. I tested it at four levels: by hand, through the API, through the screen,
+        and in the code.</p>
+
+      <h3>1. Plan</h3>
+      <p>I started with a <strong>test plan</strong>: what is in scope (8 screens, 16 API routes, the business rules),
+        what is not (login, load testing, browsers other than Chrome), and when testing is done. Then <strong>11
+        scenarios</strong> written as real situations ("The courier paid less COD money than it collected"), and
+        <strong>97 test cases</strong> under them.</p>
+      <table class="tbl">
+        <tr><th>Type of case</th><th>How many</th></tr>
+        <tr><td>Positive (it works when used right)</td><td class="c">42</td></tr>
+        <tr><td>Negative (it refuses wrong input)</td><td class="c">29</td></tr>
+        <tr><td>Boundary (₹10,000 exactly, a 9-character note, 00:00–05:30 IST)</td><td class="c">9</td></tr>
+        <tr><td>UI, API, state transition, performance, build</td><td class="c">17</td></tr>
+      </table>
+      <p>Each case has steps, test data, the expected result, how it was run and the result. A
+        <strong>traceability matrix</strong> links each of the 13 requirements to its cases and to the bugs found in
+        it, so a gap shows up as an empty row.</p>
+
+      <h3>2. Run by Hand</h3>
+      <p>38 cases were run by hand in Chrome, and I wrote down what I saw, for example "TKT-1001 created 07:29 UTC,
+        shown as 12:59 IST". Two bugs came from this: the Orders search did not search tracking numbers, and a courier
+        line that "paid" a negative amount.</p>
+
+      <h3>3. API Tests with Postman</h3>
+      <p>A Postman collection of <strong>73 requests in 11 folders</strong>: setup, orders, the ticket life cycle,
+        maker-checker, wrong inputs, the seller file, OCR, reconciliation, reports and regression checks. Every request
+        checks the status code, the shape of the reply, the business rule behind it and the response time (under 2
+        seconds, OCR under 15). Requests pass IDs to
+        each other through collection variables, so the run follows a real flow. Newman runs it from the command line
+        and writes an HTML report.</p>
+      <figure class="figure">
+        <div class="shot"><a href="images/20-postman-newman-report-top.png"><img loading="lazy" src="images/20-postman-newman-report-top.png" alt="Newman report: 292 assertions, 0 failed, 0 skipped"></a></div>
+        <figcaption>Newman: 292 of 292 assertions passed. Two bugs came from this suite.</figcaption>
+      </figure>
+
+      <h3>4. UI Tests with Selenium</h3>
+      <p><strong>Selenium</strong> drives a real Chrome browser from code: it opens pages, clicks, types and reads
+        what is on the screen, the way a user would. I wrote the tests in <strong>Java</strong> with
+        <strong>TestNG</strong>, which runs them and writes the report, and <strong>Maven</strong>, which builds and
+        starts everything with one command.</p>
+      <p>The tests use the <strong>Page Object Model</strong>. Each screen has a class (13 in all) that knows where
+        its buttons and tables are: <code>QueuePage</code>, <code>TicketSheet</code>, <code>UploadPage</code> and so on.
+        A test only calls those methods, like <code>sheet.resolve(note)</code>, so it reads like the steps a person
+        would take. If a screen changes, only its page class changes.</p>
+      <figure class="figure">
+        <div class="shot"><a href="images/22-selenium-test-code.png"><img loading="lazy" src="images/22-selenium-test-code.png" alt="The Selenium test checkerCannotApproveOwnResolution next to the TicketSheet page-object methods it calls, and the saved run summary: Tests run 31, Failures 0"></a></div>
+        <figcaption>A real test from the suite (left) and the page-object methods it calls (right). Copied from the source files by a script.</figcaption>
+      </figure>
+      <div class="callout">
+        <strong>What happens in one run</strong>
+        <ol>
+          <li>Before the first test, the suite calls the app's reset API, so every run starts from the same fresh data.</li>
+          <li>Each test opens its own headless Chrome at 1440 × 900. Selenium Manager finds the right driver.</li>
+          <li>The test clicks through the screen. Page objects wait for each element to appear instead of pausing for
+            a fixed time, so the tests do not depend on luck.</li>
+          <li>The test checks what is on the screen with TestNG asserts.</li>
+          <li>After every test a screenshot is saved, with <code>_FAILED</code> in the name if it failed.</li>
+        </ol>
+      </div>
+      <table class="tbl">
+        <tr><th>Test class</th><th>Tests</th><th>What it checks</th></tr>
+        <tr><td>TicketLifecycleTest</td><td class="c">4</td><td>A ticket under ₹10,000 goes Assign → Start → Resolve; a 9-character note is refused; maker-checker approval; nobody approves their own work</td></tr>
+        <tr><td>QueueTest</td><td class="c">5</td><td>Each tab's count equals its rows; filter by kind; search by ticket ID; empty search; a row opens its sheet with history</td></tr>
+        <tr><td>OverviewTest</td><td class="c">3</td><td>All 8 numbers have a value; the three tables have rows; a "Needs attention" link opens that ticket</td></tr>
+        <tr><td>OrdersTest</td><td class="c">3</td><td>"Late only" filter; courier filter; search by tracking number (QA-BUG-15)</td></tr>
+        <tr><td>UploadTest</td><td class="c">2</td><td>Today's sample gives 52 rows, 40 accepted, 12 held, every rule R01–R12; Save adds the batch</td></tr>
+        <tr><td>DocumentsTest</td><td class="c">1</td><td>OCR on a pending invoice; the status agrees with the comparison; the sheet is wide enough (QA-BUG-17)</td></tr>
+        <tr><td>ReconTest</td><td class="c">1</td><td>Matching the courier file shows the summary and the problem lines with ticket links</td></tr>
+        <tr><td>ReportsTest</td><td class="c">2</td><td>The 3 CSV downloads return a file with a header row; the audit trail can be searched</td></tr>
+        <tr><td>SystemActionsTest</td><td class="c">2</td><td>SLA watch reports what it did; Reset asks first and Cancel changes nothing</td></tr>
+        <tr><td>NavigationTest</td><td class="c">1 × 8</td><td>Each of the 8 sidebar links opens the right page</td></tr>
+      </table>
+      <figure class="figure">
+        <div class="shot narrow"><a href="images/21-selenium-testng-report.png"><img loading="lazy" src="images/21-selenium-testng-report.png" alt="TestNG report: 31 passed, 0 skipped, 0 failed, with every test method listed by class"></a></div>
+        <figcaption>TestNG's own report: 31 of 31 passed.</figcaption>
+      </figure>
+      <p>The Selenium suite found QA-BUG-14, the Approve button on the team lead's own work.</p>
+
+      <h4 style="margin:44px 0 14px;font-size:19px;color:var(--head)">The screenshots on this page are Selenium too</h4>
+      <p>A separate Selenium script, <code>ProofTour.java</code>, uses the same page objects. It resets the demo, then
+        walks through every flow: the agent resolves a big ticket, the team lead approves it, a seller file is checked
+        and saved, invoices are read, the courier file is matched. After each step it saves a picture.</p>
+      <p>For this page it also cuts out single cards and side sheets. It finds the element on the page, makes the
+        window tall enough to show all of it, and asks Chrome's DevTools screenshot command for just that rectangle.
+        That is why the pictures here show one widget, not the whole dashboard.</p>
+      <p>Cutting the invoice sheet out on its own showed a bug the full-page pictures had hidden:</p>
+      <div class="callout">
+        <strong>QA-BUG-17: side sheets stuck at 384 px</strong>
+        <ul>
+          <li><strong>What I saw:</strong> the "Invoice says (OCR)" column ran off the edge of the sheet.</li>
+          <li><strong>Cause:</strong> the sheet component's default width rule was more specific than the wider width
+            the screens asked for, so it always won. All three side sheets were affected.</li>
+          <li><strong>Fix:</strong> the screens now set their width with the same kind of rule, so it replaces the default.</li>
+          <li><strong>Guard:</strong> the Documents test now checks the sheet is at least 600 px wide and the table fits.
+            I ran it on the old build first: it failed with "Document sheet width: 384". On the fixed build it passes.</li>
+        </ul>
+      </div>
+
+      <h3>5. Code Tests and Data Checks</h3>
+      <p><strong>63 Vitest tests</strong> check the rules in the code directly: the 12 file rules, the ticket life
+        cycle, maker-checker (₹10,000 and ₹9,999.99), reconciliation, the Indian date at 3:30 am. <strong>8 SQL
+        integrity checks</strong> run on the same database as the screenshots, for example "no ticket approved by the
+        person who resolved it" and "no COD payment below zero". All 8 return zero.</p>
+    </section>
+
+    <section class="section" id="result">
+      <p class="label">THE RESULT</p>
+      <h2 class="h">01. Every Test Passing</h2>
+      <div class="rule"></div>
+      <ol class="results">
+        <li><span><strong>97 of 97 test cases</strong> passed, each linked to a requirement.</span></li>
+        <li><span><strong>292 of 292 API checks</strong> passed in Postman / Newman, over 73 requests.</span></li>
+        <li><span><strong>31 of 31 Selenium tests</strong> passed in Chrome.</span></li>
+        <li><span><strong>63 of 63 Vitest tests</strong> passed.</span></li>
+        <li><span><strong>8 of 8 SQL integrity checks</strong> found zero problems.</span></li>
+      </ol>
+
+      <h2 class="h" style="margin-top:72px">02. 17 Bugs Found and Fixed</h2>
+      <div class="rule"></div>
+      <p>Nine were found while building, and eight by testing: the API suite, the Selenium suite, manual runs and
+        the screenshot script. Every report has the steps, what should happen, what happened, the cause, the fix and
+        the test that now guards it. Five of them are described above.</p>
+      <div class="quote">A passing test is only useful if it would fail on the bug.<small>So for several fixes I put the old code back and watched the new test fail.</small></div>
+      <div class="proof-links">
+        <a href="../qa/bug-reports.md"><b>Bug reports</b><span>17 bugs, steps, cause, fix</span></a>
+        <a href="../qa/test-cases.csv"><b>Test cases</b><span>97 cases with how each was run</span></a>
+        <a href="../qa/postman/"><b>Postman suite</b><span>73 requests, Newman report</span></a>
+        <a href="../qa/selenium/"><b>Selenium suite</b><span>Java, TestNG, Page Object Model</span></a>
+        <a href="../process/sop.md"><b>SOP and flows</b><span>The process, written down</span></a>
+        <a href="../proof/"><b>All screenshots</b><span>Taken by Selenium and scripts</span></a>
+      </div>
+      <p style="margin-top:32px;color:var(--dim);font-size:15px">What it does not do: the data is simulated, there is no
+        login (a switcher picks the role; the server enforces what each role may do), and it stores everything in one
+        SQLite file. A real team would need a server database, real accounts and a link to the courier's system.</p>
+    </section>
+
+    <section class="section" id="retro">
+      <p class="label">— RETROSPECTIVE</p>
+      <h2 class="h">Rules, Tests, Small Things.</h2>
+      <div class="rule"></div>
+
+      <div class="retro-item">
+        <h4>Write the Rule Down Exactly</h4>
+        <p>₹10,000 <em>or more</em>, not <em>above</em>. The Indian date, not the server's date. Many of the bugs were a
+          rule that was only half written down. Writing it exactly matters as much as the code.</p>
+      </div>
+      <div class="retro-item">
+        <h4>A Test Must Be Able to Fail</h4>
+        <p>For the negative-COD bug and the sheet-width bug, I ran the new test against the old code first and watched
+          it fail. A test that passes on broken code proves nothing.</p>
+      </div>
+      <div class="retro-item">
+        <h4>Look Closely</h4>
+        <p>The sheet-width bug was in every full-page screenshot, but nobody could see it until one widget was shown on
+          its own. A button that can never work and a search box that doesn't search what it says were the same kind of
+          thing: nothing crashed, but a user would notice.</p>
+      </div>
+
+      <div class="closing">…and what I would do next
+        <ul>
+          <li>Read the courier's tracking status automatically instead of from a file.</li>
+          <li>Email the open-tickets report at the start of each shift.</li>
+          <li>Track how long each kind of ticket takes to close, to see which problem costs the team the most time.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <a class="logo" href="#top" style="margin-bottom:16px"><span class="logo-mark">MM</span>Mahima Mira</a>
+      <p>Operations · Process · QA</p>
+    </div>
+    <div>
+      <h5>Project</h5>
+      <a href="../README.md">Overview</a>
+      <a href="../web/">The app</a>
+      <a href="../qa/">Tests</a>
+    </div>
+    <div>
+      <h5>Proof</h5>
+      <a href="../proof/">Screenshots</a>
+      <a href="../sql/">SQL and results</a>
+      <a href="../process/">Process documents</a>
+    </div>
+    <div>
+      <p>All orders, people and money in this project are simulated. No real customer data.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

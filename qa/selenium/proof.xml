@@ -1,0 +1,10 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Not the test suite. Scripted tour that saves the case-study screenshots to ../../proof/screenshots.
+     Run: mvn test -Dsuite=proof.xml -DbaseUrl=http://localhost:3222 -->
+<suite name="Proof screenshots" verbose="1">
+    <test name="Proof tour">
+        <classes>
+            <class name="desk.proof.ProofTour"/>
+        </classes>
+    </test>
+</suite>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="TestSuite" time="71.071" tests="31" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="sidebarLinkOpensRightPage[overview, /, Overview](1)" classname="desk.tests.NavigationTest" time="0.4">
+    <system-err><![CDATA[SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+]]></system-err>
+  </testcase>
+  <testcase name="sidebarLinkOpensRightPage[queue, /queue, Work queue](2)" classname="desk.tests.NavigationTest" time="0.456"/>
+  <testcase name="sidebarLinkOpensRightPage[orders, /orders, Orders](3)" classname="desk.tests.NavigationTest" time="0.434"/>
+  <testcase name="sidebarLinkOpensRightPage[upload, /upload, Seller file upload](4)" classname="desk.tests.NavigationTest" time="0.409"/>
+  <testcase name="sidebarLinkOpensRightPage[documents, /documents, Invoice check (OCR)](5)" classname="desk.tests.NavigationTest" time="0.428"/>
+  <testcase name="sidebarLinkOpensRightPage[reconciliation, /reconciliation, COD reconciliation](6)" classname="desk.tests.NavigationTest" time="0.434"/>
+  <testcase name="sidebarLinkOpensRightPage[insights, /insights, Insights (2025)](7)" classname="desk.tests.NavigationTest" time="0.44"/>
+  <testcase name="sidebarLinkOpensRightPage[reports, /reports, Reports &amp; audit](8)" classname="desk.tests.NavigationTest" time="0.245"/>
+  <testcase name="attentionTicketLinkOpensTicketSheet" classname="desk.tests.OverviewTest" time="1.424"/>
+  <testcase name="showsAttentionCourierAndTeamTables" classname="desk.tests.OverviewTest" time="0.862"/>
+  <testcase name="showsEightKpiCardsWithValues" classname="desk.tests.OverviewTest" time="0.413"/>
+  <testcase name="kindFilterShowsOnlyThatKind" classname="desk.tests.QueueTest" time="2.222"/>
+  <testcase name="openTicketShowsDetailAndHistory" classname="desk.tests.QueueTest" time="0.993"/>
+  <testcase name="searchNarrowsTableToOneTicket" classname="desk.tests.QueueTest" time="0.402"/>
+  <testcase name="searchWithNoMatchShowsEmptyState" classname="desk.tests.QueueTest" time="0.822"/>
+  <testcase name="tabsFilterTicketsAndCountsMatchRows" classname="desk.tests.QueueTest" time="4.233"/>
+  <testcase name="checkerCannotApproveOwnResolution" classname="desk.tests.TicketLifecycleTest" time="2.819"/>
+  <testcase name="highValueTicketNeedsCheckerApproval" classname="desk.tests.TicketLifecycleTest" time="6.204"/>
+  <testcase name="lowValueTicketFullLifeCycle" classname="desk.tests.TicketLifecycleTest" time="4.037"/>
+  <testcase name="resolveWithTooShortNoteIsRejected" classname="desk.tests.TicketLifecycleTest" time="2.921"/>
+  <testcase name="courierFilterShowsOnlyThatCourier" classname="desk.tests.OrdersTest" time="0.869"/>
+  <testcase name="lateOnlyFilterShowsOnlyLateOrders" classname="desk.tests.OrdersTest" time="0.95"/>
+  <testcase name="searchByAwbFindsTheOrder" classname="desk.tests.OrdersTest" time="0.394"/>
+  <testcase name="checkSampleFileShowsRuleReport" classname="desk.tests.UploadTest" time="1.406"/>
+  <testcase name="saveSampleFileCreatesBatch" classname="desk.tests.UploadTest" time="1.872"/>
+  <testcase name="runOcrOnPendingInvoice" classname="desk.tests.DocumentsTest" time="2.885"/>
+  <testcase name="matchSampleRemittanceShowsGapsAndTickets" classname="desk.tests.ReconTest" time="1.724"/>
+  <testcase name="auditTrailHasRowsAndSearchWorks" classname="desk.tests.ReportsTest" time="0.454"/>
+  <testcase name="threeDownloadLinksReturnCsv" classname="desk.tests.ReportsTest" time="0.194"/>
+  <testcase name="resetDemoDialogCancelThenConfirm" classname="desk.tests.SystemActionsTest" time="2.315"/>
+  <testcase name="runSlaWatchShowsToast" classname="desk.tests.SystemActionsTest" time="0.808"/>
+</testsuite>

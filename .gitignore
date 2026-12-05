@@ -1,0 +1,33 @@
+# dependencies and build output
+node_modules/
+web/.next/
+web/out/
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts
+
+# local databases (the app creates and seeds its own on first start)
+web/data/*.db
+web/data/*.db-shm
+web/data/*.db-wal
+sql/snapshot.db*
+
+# Maven build output (the saved report is in qa/selenium/report/)
+qa/selenium/target/
+
+# editor and tool settings (not part of the project)
+.claude/
+**/.claude/
+web/AGENTS.md
+web/CLAUDE.md
+CLAUDE.md
+AGENTS.md
+.vscode/
+.idea/
+
+# environment and OS files
+.env*
+.DS_Store
+*.log
+
+# personal learning guide (stays on the laptop, not in the public repo)
+devops-guide/

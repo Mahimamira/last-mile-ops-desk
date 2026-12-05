@@ -1,0 +1,1132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="31" passed="31" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-05T14:40:22 IST" name="Last Mile Ops Desk - UI suite" finished-at="2026-12-05T14:41:32 IST" duration-ms="70489">
+    <groups>
+    </groups>
+    <test started-at="2026-12-05T14:40:22 IST" name="UI tests" finished-at="2026-12-05T14:41:32 IST" duration-ms="70489">
+      <class name="desk.tests.ReconTest">
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.ReconTest@67f639d3]" started-at="2026-12-05T14:41:22 IST" name="startBrowser" finished-at="2026-12-05T14:41:23 IST" duration-ms="670" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.ReconTest.matchSampleRemittanceShowsGapsAndTickets()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@aa10649]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="matchSampleRemittanceShowsGapsAndTickets()[pri:0, instance:desk.tests.ReconTest@67f639d3]" started-at="2026-12-05T14:41:23 IST" name="matchSampleRemittanceShowsGapsAndTickets" description="Matching the sample remittance shows the summary cards and problem lines with ticket links" finished-at="2026-12-05T14:41:25 IST" duration-ms="1724" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- matchSampleRemittanceShowsGapsAndTickets -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.ReconTest@67f639d3]" started-at="2026-12-05T14:41:25 IST" name="closeBrowser" finished-at="2026-12-05T14:41:25 IST" duration-ms="240" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=matchSampleRemittanceShowsGapsAndTickets status=SUCCESS method=ReconTest.matchSampleRemittanceShowsGapsAndTickets()[pri:0, instance:desk.tests.ReconTest@67f639d3] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- desk.tests.ReconTest -->
+      <class name="desk.tests.UploadTest">
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.UploadTest@12aba8be]" started-at="2026-12-05T14:41:14 IST" name="startBrowser" finished-at="2026-12-05T14:41:14 IST" duration-ms="639" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.UploadTest.checkSampleFileShowsRuleReport()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@6b3871d6]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="checkSampleFileShowsRuleReport()[pri:0, instance:desk.tests.UploadTest@12aba8be]" started-at="2026-12-05T14:41:14 IST" name="checkSampleFileShowsRuleReport" description="Checking today&#039;s sample shows 52 rows, 40 accepted, 12 held and every rule R01-R12" finished-at="2026-12-05T14:41:16 IST" duration-ms="1406" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- checkSampleFileShowsRuleReport -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.UploadTest@12aba8be]" started-at="2026-12-05T14:41:16 IST" name="closeBrowser" finished-at="2026-12-05T14:41:16 IST" duration-ms="174" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=checkSampleFileShowsRuleReport status=SUCCESS method=UploadTest.checkSampleFileShowsRuleReport()[pri:0, instance:desk.tests.UploadTest@12aba8be] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.UploadTest@12aba8be]" started-at="2026-12-05T14:41:16 IST" name="startBrowser" finished-at="2026-12-05T14:41:17 IST" duration-ms="679" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.UploadTest.saveSampleFileCreatesBatch()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@37095ded]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="saveSampleFileCreatesBatch()[pri:0, instance:desk.tests.UploadTest@12aba8be]" started-at="2026-12-05T14:41:17 IST" name="saveSampleFileCreatesBatch" description="Saving the checked file shows a success alert and adds the batch to the list" finished-at="2026-12-05T14:41:18 IST" duration-ms="1871" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- saveSampleFileCreatesBatch -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.UploadTest@12aba8be]" started-at="2026-12-05T14:41:18 IST" name="closeBrowser" finished-at="2026-12-05T14:41:19 IST" duration-ms="143" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=saveSampleFileCreatesBatch status=SUCCESS method=UploadTest.saveSampleFileCreatesBatch()[pri:0, instance:desk.tests.UploadTest@12aba8be] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- desk.tests.UploadTest -->
+      <class name="desk.tests.TicketLifecycleTest">
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:40:50 IST" name="startBrowser" finished-at="2026-12-05T14:40:50 IST" duration-ms="622" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.TicketLifecycleTest.checkerCannotApproveOwnResolution()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@2eb79cbe]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="checkerCannotApproveOwnResolution()[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:40:50 IST" name="checkerCannotApproveOwnResolution" description="Nobody approves their own work: a checker who resolved a Rs 10,000+ ticket cannot approve it" finished-at="2026-12-05T14:40:53 IST" duration-ms="2819" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- checkerCannotApproveOwnResolution -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:40:53 IST" name="closeBrowser" finished-at="2026-12-05T14:40:53 IST" duration-ms="233" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=checkerCannotApproveOwnResolution status=SUCCESS method=TicketLifecycleTest.checkerCannotApproveOwnResolution()[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:40:53 IST" name="startBrowser" finished-at="2026-12-05T14:40:54 IST" duration-ms="627" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.TicketLifecycleTest.highValueTicketNeedsCheckerApproval()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@2ca6546f]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="highValueTicketNeedsCheckerApproval()[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:40:54 IST" name="highValueTicketNeedsCheckerApproval" description="Maker-checker: agent resolves a Rs 10,000+ ticket -&gt; Pending approval; checker approves -&gt; Resolved" finished-at="2026-12-05T14:41:00 IST" duration-ms="6204" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- highValueTicketNeedsCheckerApproval -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:41:00 IST" name="closeBrowser" finished-at="2026-12-05T14:41:00 IST" duration-ms="241" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=highValueTicketNeedsCheckerApproval status=SUCCESS method=TicketLifecycleTest.highValueTicketNeedsCheckerApproval()[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:41:00 IST" name="startBrowser" finished-at="2026-12-05T14:41:01 IST" duration-ms="710" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.TicketLifecycleTest.lowValueTicketFullLifeCycle()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@43826ec]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="lowValueTicketFullLifeCycle()[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:41:01 IST" name="lowValueTicketFullLifeCycle" description="Assign -&gt; Start -&gt; Resolve with reason and note: a ticket under Rs 10,000 ends Resolved" finished-at="2026-12-05T14:41:05 IST" duration-ms="4037" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- lowValueTicketFullLifeCycle -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:41:05 IST" name="closeBrowser" finished-at="2026-12-05T14:41:05 IST" duration-ms="181" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=lowValueTicketFullLifeCycle status=SUCCESS method=TicketLifecycleTest.lowValueTicketFullLifeCycle()[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:41:05 IST" name="startBrowser" finished-at="2026-12-05T14:41:06 IST" duration-ms="626" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.TicketLifecycleTest.resolveWithTooShortNoteIsRejected()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@7923f5b3]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="resolveWithTooShortNoteIsRejected()[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:41:06 IST" name="resolveWithTooShortNoteIsRejected" description="Resolving with a 9-character note is rejected with an error toast; status stays In progress" finished-at="2026-12-05T14:41:09 IST" duration-ms="2920" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resolveWithTooShortNoteIsRejected -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709]" started-at="2026-12-05T14:41:09 IST" name="closeBrowser" finished-at="2026-12-05T14:41:09 IST" duration-ms="243" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=resolveWithTooShortNoteIsRejected status=SUCCESS method=TicketLifecycleTest.resolveWithTooShortNoteIsRejected()[pri:0, instance:desk.tests.TicketLifecycleTest@2805d709] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- desk.tests.TicketLifecycleTest -->
+      <class name="desk.tests.NavigationTest">
+        <test-method is-config="true" signature="resetDemoData()[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:21 IST" name="resetDemoData" finished-at="2026-12-05T14:40:22 IST" duration-ms="159" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resetDemoData -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:22 IST" name="startBrowser" finished-at="2026-12-05T14:40:22 IST" duration-ms="908" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@2d195ee4]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:22 IST" name="sidebarLinkOpensRightPage" description="Clicking a sidebar link opens that page with the right title" data-provider="sidebarLinks" finished-at="2026-12-05T14:40:23 IST" duration-ms="400" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[overview]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[/]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Overview]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sidebarLinkOpensRightPage -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:23 IST" name="closeBrowser" finished-at="2026-12-05T14:40:23 IST" duration-ms="185" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=sidebarLinkOpensRightPage status=SUCCESS method=NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:23 IST" name="startBrowser" finished-at="2026-12-05T14:40:24 IST" duration-ms="576" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@2d6aca33]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:24 IST" name="sidebarLinkOpensRightPage" description="Clicking a sidebar link opens that page with the right title" data-provider="sidebarLinks" finished-at="2026-12-05T14:40:24 IST" duration-ms="456" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[queue]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[/queue]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Work queue]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sidebarLinkOpensRightPage -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:24 IST" name="closeBrowser" finished-at="2026-12-05T14:40:24 IST" duration-ms="152" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=sidebarLinkOpensRightPage status=SUCCESS method=NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:24 IST" name="startBrowser" finished-at="2026-12-05T14:40:25 IST" duration-ms="670" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@21ab988f]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:25 IST" name="sidebarLinkOpensRightPage" description="Clicking a sidebar link opens that page with the right title" data-provider="sidebarLinks" finished-at="2026-12-05T14:40:25 IST" duration-ms="434" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[orders]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[/orders]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Orders]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sidebarLinkOpensRightPage -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:25 IST" name="closeBrowser" finished-at="2026-12-05T14:40:26 IST" duration-ms="163" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=sidebarLinkOpensRightPage status=SUCCESS method=NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:26 IST" name="startBrowser" finished-at="2026-12-05T14:40:26 IST" duration-ms="624" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@29314cc9]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:26 IST" name="sidebarLinkOpensRightPage" description="Clicking a sidebar link opens that page with the right title" data-provider="sidebarLinks" finished-at="2026-12-05T14:40:27 IST" duration-ms="408" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[upload]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[/upload]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Seller file upload]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sidebarLinkOpensRightPage -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:27 IST" name="closeBrowser" finished-at="2026-12-05T14:40:27 IST" duration-ms="156" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=sidebarLinkOpensRightPage status=SUCCESS method=NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:27 IST" name="startBrowser" finished-at="2026-12-05T14:40:27 IST" duration-ms="671" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@4e38d975]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:27 IST" name="sidebarLinkOpensRightPage" description="Clicking a sidebar link opens that page with the right title" data-provider="sidebarLinks" finished-at="2026-12-05T14:40:28 IST" duration-ms="427" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[documents]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[/documents]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Invoice check (OCR)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sidebarLinkOpensRightPage -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:28 IST" name="closeBrowser" finished-at="2026-12-05T14:40:28 IST" duration-ms="155" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=sidebarLinkOpensRightPage status=SUCCESS method=NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:28 IST" name="startBrowser" finished-at="2026-12-05T14:40:29 IST" duration-ms="706" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@35f8a9d3]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:29 IST" name="sidebarLinkOpensRightPage" description="Clicking a sidebar link opens that page with the right title" data-provider="sidebarLinks" finished-at="2026-12-05T14:40:29 IST" duration-ms="433" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[reconciliation]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[/reconciliation]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[COD reconciliation]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sidebarLinkOpensRightPage -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:29 IST" name="closeBrowser" finished-at="2026-12-05T14:40:29 IST" duration-ms="164" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=sidebarLinkOpensRightPage status=SUCCESS method=NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:29 IST" name="startBrowser" finished-at="2026-12-05T14:40:30 IST" duration-ms="622" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@48ea2003]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:30 IST" name="sidebarLinkOpensRightPage" description="Clicking a sidebar link opens that page with the right title" data-provider="sidebarLinks" finished-at="2026-12-05T14:40:30 IST" duration-ms="441" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[insights]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[/insights]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Insights (2025)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sidebarLinkOpensRightPage -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:30 IST" name="closeBrowser" finished-at="2026-12-05T14:40:31 IST" duration-ms="160" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=sidebarLinkOpensRightPage status=SUCCESS method=NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:31 IST" name="startBrowser" finished-at="2026-12-05T14:40:31 IST" duration-ms="582" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@6b1e7ad3]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:31 IST" name="sidebarLinkOpensRightPage" description="Clicking a sidebar link opens that page with the right title" data-provider="sidebarLinks" finished-at="2026-12-05T14:40:31 IST" duration-ms="245" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[reports]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[/reports]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Reports & audit]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sidebarLinkOpensRightPage -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.NavigationTest@593aaf41]" started-at="2026-12-05T14:40:31 IST" name="closeBrowser" finished-at="2026-12-05T14:40:31 IST" duration-ms="172" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=sidebarLinkOpensRightPage status=SUCCESS method=NavigationTest.sidebarLinkOpensRightPage(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:desk.tests.NavigationTest@593aaf41] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- desk.tests.NavigationTest -->
+      <class name="desk.tests.SystemActionsTest">
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.SystemActionsTest@49049a04]" started-at="2026-12-05T14:41:27 IST" name="startBrowser" finished-at="2026-12-05T14:41:28 IST" duration-ms="603" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.SystemActionsTest.resetDemoDialogCancelThenConfirm()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@6b63d445]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="resetDemoDialogCancelThenConfirm()[pri:0, instance:desk.tests.SystemActionsTest@49049a04]" started-at="2026-12-05T14:41:28 IST" name="resetDemoDialogCancelThenConfirm" description="Reset demo asks first: Cancel changes nothing, Reset regenerates the data" finished-at="2026-12-05T14:41:30 IST" duration-ms="2314" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resetDemoDialogCancelThenConfirm -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.SystemActionsTest@49049a04]" started-at="2026-12-05T14:41:30 IST" name="closeBrowser" finished-at="2026-12-05T14:41:30 IST" duration-ms="210" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=resetDemoDialogCancelThenConfirm status=SUCCESS method=SystemActionsTest.resetDemoDialogCancelThenConfirm()[pri:0, instance:desk.tests.SystemActionsTest@49049a04] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.SystemActionsTest@49049a04]" started-at="2026-12-05T14:41:30 IST" name="startBrowser" finished-at="2026-12-05T14:41:31 IST" duration-ms="630" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.SystemActionsTest.runSlaWatchShowsToast()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@7578e06a]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="runSlaWatchShowsToast()[pri:0, instance:desk.tests.SystemActionsTest@49049a04]" started-at="2026-12-05T14:41:31 IST" name="runSlaWatchShowsToast" description="Run SLA watch shows a success toast with the counts" finished-at="2026-12-05T14:41:32 IST" duration-ms="807" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runSlaWatchShowsToast -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.SystemActionsTest@49049a04]" started-at="2026-12-05T14:41:32 IST" name="closeBrowser" finished-at="2026-12-05T14:41:32 IST" duration-ms="151" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=runSlaWatchShowsToast status=SUCCESS method=SystemActionsTest.runSlaWatchShowsToast()[pri:0, instance:desk.tests.SystemActionsTest@49049a04] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- desk.tests.SystemActionsTest -->
+      <class name="desk.tests.ReportsTest">
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.ReportsTest@6253c26]" started-at="2026-12-05T14:41:25 IST" name="startBrowser" finished-at="2026-12-05T14:41:26 IST" duration-ms="643" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.ReportsTest.auditTrailHasRowsAndSearchWorks()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@30b2b76f]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="auditTrailHasRowsAndSearchWorks()[pri:0, instance:desk.tests.ReportsTest@6253c26]" started-at="2026-12-05T14:41:26 IST" name="auditTrailHasRowsAndSearchWorks" description="The audit trail lists actions and can be searched" finished-at="2026-12-05T14:41:26 IST" duration-ms="455" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- auditTrailHasRowsAndSearchWorks -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.ReportsTest@6253c26]" started-at="2026-12-05T14:41:26 IST" name="closeBrowser" finished-at="2026-12-05T14:41:26 IST" duration-ms="162" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=auditTrailHasRowsAndSearchWorks status=SUCCESS method=ReportsTest.auditTrailHasRowsAndSearchWorks()[pri:0, instance:desk.tests.ReportsTest@6253c26] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.ReportsTest@6253c26]" started-at="2026-12-05T14:41:26 IST" name="startBrowser" finished-at="2026-12-05T14:41:27 IST" duration-ms="617" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.ReportsTest.threeDownloadLinksReturnCsv() throws java.lang.Exception]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@56da52a7]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="threeDownloadLinksReturnCsv()[pri:0, instance:desk.tests.ReportsTest@6253c26]" started-at="2026-12-05T14:41:27 IST" name="threeDownloadLinksReturnCsv" description="The 3 download links point to CSV reports that return HTTP 200 with a header row" finished-at="2026-12-05T14:41:27 IST" duration-ms="194" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- threeDownloadLinksReturnCsv -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.ReportsTest@6253c26]" started-at="2026-12-05T14:41:27 IST" name="closeBrowser" finished-at="2026-12-05T14:41:27 IST" duration-ms="159" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=threeDownloadLinksReturnCsv status=SUCCESS method=ReportsTest.threeDownloadLinksReturnCsv()[pri:0, instance:desk.tests.ReportsTest@6253c26] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- desk.tests.ReportsTest -->
+      <class name="desk.tests.QueueTest">
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:37 IST" name="startBrowser" finished-at="2026-12-05T14:40:37 IST" duration-ms="575" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.QueueTest.kindFilterShowsOnlyThatKind()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@23ee75c5]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="kindFilterShowsOnlyThatKind()[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:37 IST" name="kindFilterShowsOnlyThatKind" description="Filtering by kind shows only that kind of ticket" finished-at="2026-12-05T14:40:40 IST" duration-ms="2221" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- kindFilterShowsOnlyThatKind -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:40 IST" name="closeBrowser" finished-at="2026-12-05T14:40:40 IST" duration-ms="167" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=kindFilterShowsOnlyThatKind status=SUCCESS method=QueueTest.kindFilterShowsOnlyThatKind()[pri:0, instance:desk.tests.QueueTest@6e0f5f7f] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:40 IST" name="startBrowser" finished-at="2026-12-05T14:40:40 IST" duration-ms="691" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.QueueTest.openTicketShowsDetailAndHistory()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@11a7ba62]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="openTicketShowsDetailAndHistory()[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:40 IST" name="openTicketShowsDetailAndHistory" description="Clicking a row opens the ticket sheet with details and history" finished-at="2026-12-05T14:40:41 IST" duration-ms="993" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openTicketShowsDetailAndHistory -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:41 IST" name="closeBrowser" finished-at="2026-12-05T14:40:42 IST" duration-ms="165" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=openTicketShowsDetailAndHistory status=SUCCESS method=QueueTest.openTicketShowsDetailAndHistory()[pri:0, instance:desk.tests.QueueTest@6e0f5f7f] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:42 IST" name="startBrowser" finished-at="2026-12-05T14:40:42 IST" duration-ms="626" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.QueueTest.searchNarrowsTableToOneTicket()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@340b7ef6]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="searchNarrowsTableToOneTicket()[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:42 IST" name="searchNarrowsTableToOneTicket" description="Typing a ticket id in the search box narrows the table to that one ticket" finished-at="2026-12-05T14:40:43 IST" duration-ms="402" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- searchNarrowsTableToOneTicket -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:43 IST" name="closeBrowser" finished-at="2026-12-05T14:40:43 IST" duration-ms="180" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=searchNarrowsTableToOneTicket status=SUCCESS method=QueueTest.searchNarrowsTableToOneTicket()[pri:0, instance:desk.tests.QueueTest@6e0f5f7f] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:43 IST" name="startBrowser" finished-at="2026-12-05T14:40:44 IST" duration-ms="689" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.QueueTest.searchWithNoMatchShowsEmptyState()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@30404dba]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="searchWithNoMatchShowsEmptyState()[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:44 IST" name="searchWithNoMatchShowsEmptyState" description="A search with no match shows the empty message and 0 rows" finished-at="2026-12-05T14:40:44 IST" duration-ms="822" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- searchWithNoMatchShowsEmptyState -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:44 IST" name="closeBrowser" finished-at="2026-12-05T14:40:45 IST" duration-ms="171" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=searchWithNoMatchShowsEmptyState status=SUCCESS method=QueueTest.searchWithNoMatchShowsEmptyState()[pri:0, instance:desk.tests.QueueTest@6e0f5f7f] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:45 IST" name="startBrowser" finished-at="2026-12-05T14:40:45 IST" duration-ms="661" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.QueueTest.tabsFilterTicketsAndCountsMatchRows()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@6050462a]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="tabsFilterTicketsAndCountsMatchRows()[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:45 IST" name="tabsFilterTicketsAndCountsMatchRows" description="The count on every tab equals the rows in the table, and each tab only shows its tickets" finished-at="2026-12-05T14:40:49 IST" duration-ms="4232" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tabsFilterTicketsAndCountsMatchRows -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.QueueTest@6e0f5f7f]" started-at="2026-12-05T14:40:49 IST" name="closeBrowser" finished-at="2026-12-05T14:40:50 IST" duration-ms="175" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=tabsFilterTicketsAndCountsMatchRows status=SUCCESS method=QueueTest.tabsFilterTicketsAndCountsMatchRows()[pri:0, instance:desk.tests.QueueTest@6e0f5f7f] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- desk.tests.QueueTest -->
+      <class name="desk.tests.DocumentsTest">
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.DocumentsTest@290222c1]" started-at="2026-12-05T14:41:19 IST" name="startBrowser" finished-at="2026-12-05T14:41:19 IST" duration-ms="704" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.DocumentsTest.runOcrOnPendingInvoice()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@4c0884e8]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="runOcrOnPendingInvoice()[pri:0, instance:desk.tests.DocumentsTest@290222c1]" started-at="2026-12-05T14:41:19 IST" name="runOcrOnPendingInvoice" description="Run OCR on a Pending invoice: field comparison appears and the status matches the result" finished-at="2026-12-05T14:41:22 IST" duration-ms="2884" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runOcrOnPendingInvoice -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.DocumentsTest@290222c1]" started-at="2026-12-05T14:41:22 IST" name="closeBrowser" finished-at="2026-12-05T14:41:22 IST" duration-ms="243" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=runOcrOnPendingInvoice status=SUCCESS method=DocumentsTest.runOcrOnPendingInvoice()[pri:0, instance:desk.tests.DocumentsTest@290222c1] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- desk.tests.DocumentsTest -->
+      <class name="desk.tests.OrdersTest">
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.OrdersTest@3ee37e5a]" started-at="2026-12-05T14:41:09 IST" name="startBrowser" finished-at="2026-12-05T14:41:10 IST" duration-ms="571" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.OrdersTest.courierFilterShowsOnlyThatCourier()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@231baf51]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="courierFilterShowsOnlyThatCourier()[pri:0, instance:desk.tests.OrdersTest@3ee37e5a]" started-at="2026-12-05T14:41:10 IST" name="courierFilterShowsOnlyThatCourier" description="Picking a courier shows only that courier&#039;s orders" finished-at="2026-12-05T14:41:11 IST" duration-ms="868" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- courierFilterShowsOnlyThatCourier -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.OrdersTest@3ee37e5a]" started-at="2026-12-05T14:41:11 IST" name="closeBrowser" finished-at="2026-12-05T14:41:11 IST" duration-ms="156" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=courierFilterShowsOnlyThatCourier status=SUCCESS method=OrdersTest.courierFilterShowsOnlyThatCourier()[pri:0, instance:desk.tests.OrdersTest@3ee37e5a] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.OrdersTest@3ee37e5a]" started-at="2026-12-05T14:41:11 IST" name="startBrowser" finished-at="2026-12-05T14:41:11 IST" duration-ms="646" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.OrdersTest.lateOnlyFilterShowsOnlyLateOrders()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@11841b15]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="lateOnlyFilterShowsOnlyLateOrders()[pri:0, instance:desk.tests.OrdersTest@3ee37e5a]" started-at="2026-12-05T14:41:11 IST" name="lateOnlyFilterShowsOnlyLateOrders" description="&#039;Late only&#039; keeps only late orders, and switching it off restores all rows" finished-at="2026-12-05T14:41:12 IST" duration-ms="950" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- lateOnlyFilterShowsOnlyLateOrders -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.OrdersTest@3ee37e5a]" started-at="2026-12-05T14:41:12 IST" name="closeBrowser" finished-at="2026-12-05T14:41:12 IST" duration-ms="192" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=lateOnlyFilterShowsOnlyLateOrders status=SUCCESS method=OrdersTest.lateOnlyFilterShowsOnlyLateOrders()[pri:0, instance:desk.tests.OrdersTest@3ee37e5a] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.OrdersTest@3ee37e5a]" started-at="2026-12-05T14:41:12 IST" name="startBrowser" finished-at="2026-12-05T14:41:13 IST" duration-ms="715" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.OrdersTest.searchByAwbFindsTheOrder() throws java.lang.Exception]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@73877e19]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="searchByAwbFindsTheOrder()[pri:0, instance:desk.tests.OrdersTest@3ee37e5a]" started-at="2026-12-05T14:41:13 IST" name="searchByAwbFindsTheOrder" description="Searching an AWB finds its order (regression for QA-BUG-15)" finished-at="2026-12-05T14:41:14 IST" duration-ms="395" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- searchByAwbFindsTheOrder -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.OrdersTest@3ee37e5a]" started-at="2026-12-05T14:41:14 IST" name="closeBrowser" finished-at="2026-12-05T14:41:14 IST" duration-ms="161" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=searchByAwbFindsTheOrder status=SUCCESS method=OrdersTest.searchByAwbFindsTheOrder()[pri:0, instance:desk.tests.OrdersTest@3ee37e5a] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- desk.tests.OrdersTest -->
+      <class name="desk.tests.OverviewTest">
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.OverviewTest@434a63ab]" started-at="2026-12-05T14:40:32 IST" name="startBrowser" finished-at="2026-12-05T14:40:32 IST" duration-ms="565" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.OverviewTest.attentionTicketLinkOpensTicketSheet()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@7b208b45]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="attentionTicketLinkOpensTicketSheet()[pri:0, instance:desk.tests.OverviewTest@434a63ab]" started-at="2026-12-05T14:40:32 IST" name="attentionTicketLinkOpensTicketSheet" description="A ticket link in &#039;Needs attention now&#039; opens that ticket in the work queue" finished-at="2026-12-05T14:40:33 IST" duration-ms="1424" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- attentionTicketLinkOpensTicketSheet -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.OverviewTest@434a63ab]" started-at="2026-12-05T14:40:33 IST" name="closeBrowser" finished-at="2026-12-05T14:40:34 IST" duration-ms="263" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=attentionTicketLinkOpensTicketSheet status=SUCCESS method=OverviewTest.attentionTicketLinkOpensTicketSheet()[pri:0, instance:desk.tests.OverviewTest@434a63ab] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.OverviewTest@434a63ab]" started-at="2026-12-05T14:40:34 IST" name="startBrowser" finished-at="2026-12-05T14:40:35 IST" duration-ms="799" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.OverviewTest.showsAttentionCourierAndTeamTables()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@5bfc257]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="showsAttentionCourierAndTeamTables()[pri:0, instance:desk.tests.OverviewTest@434a63ab]" started-at="2026-12-05T14:40:35 IST" name="showsAttentionCourierAndTeamTables" description="Needs-attention, courier scorecard and team tables all have rows" finished-at="2026-12-05T14:40:35 IST" duration-ms="862" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- showsAttentionCourierAndTeamTables -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.OverviewTest@434a63ab]" started-at="2026-12-05T14:40:35 IST" name="closeBrowser" finished-at="2026-12-05T14:40:36 IST" duration-ms="182" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=showsAttentionCourierAndTeamTables status=SUCCESS method=OverviewTest.showsAttentionCourierAndTeamTables()[pri:0, instance:desk.tests.OverviewTest@434a63ab] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="startBrowser(java.lang.reflect.Method,[Ljava.lang.Object;)[pri:0, instance:desk.tests.OverviewTest@434a63ab]" started-at="2026-12-05T14:40:36 IST" name="startBrowser" finished-at="2026-12-05T14:40:36 IST" duration-ms="649" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void desk.tests.OverviewTest.showsEightKpiCardsWithValues()]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@34523d46]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startBrowser -->
+        <test-method signature="showsEightKpiCardsWithValues()[pri:0, instance:desk.tests.OverviewTest@434a63ab]" started-at="2026-12-05T14:40:36 IST" name="showsEightKpiCardsWithValues" description="Overview shows all 8 KPI cards, each with a value" finished-at="2026-12-05T14:40:37 IST" duration-ms="413" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- showsEightKpiCardsWithValues -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:desk.tests.OverviewTest@434a63ab]" started-at="2026-12-05T14:40:37 IST" name="closeBrowser" finished-at="2026-12-05T14:40:37 IST" duration-ms="167" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=showsEightKpiCardsWithValues status=SUCCESS method=OverviewTest.showsEightKpiCardsWithValues()[pri:0, instance:desk.tests.OverviewTest@434a63ab] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- desk.tests.OverviewTest -->
+    </test> <!-- UI tests -->
+  </suite> <!-- Last Mile Ops Desk - UI suite -->
+</testng-results>

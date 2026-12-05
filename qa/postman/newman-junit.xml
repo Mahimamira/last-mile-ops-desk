@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Last Mile Ops Desk – API tests" tests="73" time="1.485">
+  <testsuite name="00 Setup / TC-API-001 Reset demo data (re-seed for now)" id="7f18ff4b-b149-4953-a7bc-49b7e70b0135" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.147">
+    <testcase name="Response time &lt; 2000 ms" time="0.147" classname="00SetupTcApi001ResetDemoDataReSeedForNow"/>
+    <testcase name="200 OK" time="0.147" classname="00SetupTcApi001ResetDemoDataReSeedForNow"/>
+    <testcase name="Reset acknowledged with a timestamp" time="0.147" classname="00SetupTcApi001ResetDemoDataReSeedForNow"/>
+  </testsuite>
+  <testsuite name="00 Setup / TC-API-002 Health check after reset" id="4abf7148-96e4-4558-a490-e04a047e0600" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response time &lt; 2000 ms" time="0.004" classname="00SetupTcApi002HealthCheckAfterReset"/>
+    <testcase name="200 OK and JSON" time="0.004" classname="00SetupTcApi002HealthCheckAfterReset"/>
+    <testcase name="API reports ok and a seed time" time="0.004" classname="00SetupTcApi002HealthCheckAfterReset"/>
+    <testcase name="Every table is loaded" time="0.004" classname="00SetupTcApi002HealthCheckAfterReset"/>
+  </testsuite>
+  <testsuite name="01 Health &amp; metrics / TC-API-003 Live overview metrics" id="b83d5242-4c8e-4ccc-8d98-24243696851a" timestamp="2026-12-05T09:00:17.129Z" tests="7" failures="0" errors="0" time="0.008">
+    <testcase name="Response time &lt; 2000 ms" time="0.008" classname="01HealthAmpMetricsTcApi003LiveOverviewMetrics"/>
+    <testcase name="200 OK" time="0.008" classname="01HealthAmpMetricsTcApi003LiveOverviewMetrics"/>
+    <testcase name="Response has every section" time="0.008" classname="01HealthAmpMetricsTcApi003LiveOverviewMetrics"/>
+    <testcase name="14-day trend has one point per day" time="0.008" classname="01HealthAmpMetricsTcApi003LiveOverviewMetrics"/>
+    <testcase name="Scorecard covers the 5 contracted couriers" time="0.008" classname="01HealthAmpMetricsTcApi003LiveOverviewMetrics"/>
+    <testcase name="Team board lists the 3 agents" time="0.008" classname="01HealthAmpMetricsTcApi003LiveOverviewMetrics"/>
+    <testcase name="KPIs are internally consistent" time="0.008" classname="01HealthAmpMetricsTcApi003LiveOverviewMetrics"/>
+  </testsuite>
+  <testsuite name="01 Health &amp; metrics / TC-API-004 2025 history insights view" id="4db1659d-10d7-4c36-9d77-9a4563d00f3d" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.011">
+    <testcase name="Response time &lt; 2000 ms" time="0.011" classname="01HealthAmpMetricsTcApi0042025HistoryInsightsView"/>
+    <testcase name="200 OK" time="0.011" classname="01HealthAmpMetricsTcApi0042025HistoryInsightsView"/>
+    <testcase name="Insights sections present" time="0.011" classname="01HealthAmpMetricsTcApi0042025HistoryInsightsView"/>
+    <testcase name="Total equals history_orders from /api/health" time="0.011" classname="01HealthAmpMetricsTcApi0042025HistoryInsightsView"/>
+    <testcase name="At least one written finding" time="0.011" classname="01HealthAmpMetricsTcApi0042025HistoryInsightsView"/>
+  </testsuite>
+  <testsuite name="01 Health &amp; metrics / TC-API-005 Run the SLA watch" id="c063f0fd-5367-4e8d-a834-2859b91cd1fb" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="01HealthAmpMetricsTcApi005RunTheSlaWatch"/>
+    <testcase name="200 OK" time="0.003" classname="01HealthAmpMetricsTcApi005RunTheSlaWatch"/>
+    <testcase name="Returns created / upgraded / autoClosed counters" time="0.003" classname="01HealthAmpMetricsTcApi005RunTheSlaWatch"/>
+  </testsuite>
+  <testsuite name="01 Health &amp; metrics / TC-API-006 SLA watch is idempotent (second run creates nothing)" id="bde2d535-e5ce-46ce-9ee0-7eb272b51818" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="01HealthAmpMetricsTcApi006SlaWatchIsIdempotentSecondRunCreatesNothing"/>
+    <testcase name="200 OK" time="0.003" classname="01HealthAmpMetricsTcApi006SlaWatchIsIdempotentSecondRunCreatesNothing"/>
+    <testcase name="No new, upgraded or closed tickets on a repeat run" time="0.003" classname="01HealthAmpMetricsTcApi006SlaWatchIsIdempotentSecondRunCreatesNothing"/>
+  </testsuite>
+  <testsuite name="02 Orders / TC-API-007 List orders (newest first)" id="ec3853a6-2f50-47c0-8966-7b01e25d455b" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.007">
+    <testcase name="Response time &lt; 2000 ms" time="0.007" classname="02OrdersTcApi007ListOrdersNewestFirst"/>
+    <testcase name="200 OK" time="0.007" classname="02OrdersTcApi007ListOrdersNewestFirst"/>
+    <testcase name="Returns total and exactly 20 rows" time="0.007" classname="02OrdersTcApi007ListOrdersNewestFirst"/>
+    <testcase name="Rows have order ID, AWB, amount and status" time="0.007" classname="02OrdersTcApi007ListOrdersNewestFirst"/>
+    <testcase name="Sorted by order_date, newest first" time="0.007" classname="02OrdersTcApi007ListOrdersNewestFirst"/>
+  </testsuite>
+  <testsuite name="02 Orders / TC-API-008 Filter: Delivered by BlueDart" id="d359ccfd-3944-4e99-b8b1-5015d7d4f1cc" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response time &lt; 2000 ms" time="0.004" classname="02OrdersTcApi008FilterDeliveredByBlueDart"/>
+    <testcase name="200 OK" time="0.004" classname="02OrdersTcApi008FilterDeliveredByBlueDart"/>
+    <testcase name="At least one match" time="0.004" classname="02OrdersTcApi008FilterDeliveredByBlueDart"/>
+    <testcase name="Every row matches both filters" time="0.004" classname="02OrdersTcApi008FilterDeliveredByBlueDart"/>
+  </testsuite>
+  <testsuite name="02 Orders / TC-API-009 Rule: no COD order above the ₹50,000 COD limit" id="c4440039-576f-421d-ab12-a0d35ab9b05a" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response time &lt; 2000 ms" time="0.005" classname="02OrdersTcApi009RuleNoCodOrderAboveThe50000CodLimit"/>
+    <testcase name="200 OK" time="0.005" classname="02OrdersTcApi009RuleNoCodOrderAboveThe50000CodLimit"/>
+    <testcase name="All rows are COD" time="0.005" classname="02OrdersTcApi009RuleNoCodOrderAboveThe50000CodLimit"/>
+    <testcase name="No COD order is above ₹50,000 (R12 / regression for bug #5)" time="0.005" classname="02OrdersTcApi009RuleNoCodOrderAboveThe50000CodLimit"/>
+  </testsuite>
+  <testsuite name="02 Orders / TC-API-010 Order detail with tickets, invoice and remittance" id="db1b749c-4350-4310-8ab6-6967f3ad8626" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response time &lt; 2000 ms" time="0.004" classname="02OrdersTcApi010OrderDetailWithTicketsInvoiceAndRemittance"/>
+    <testcase name="200 OK" time="0.004" classname="02OrdersTcApi010OrderDetailWithTicketsInvoiceAndRemittance"/>
+    <testcase name="Detail is for the requested order" time="0.004" classname="02OrdersTcApi010OrderDetailWithTicketsInvoiceAndRemittance"/>
+    <testcase name="Has tickets, documents and recon arrays" time="0.004" classname="02OrdersTcApi010OrderDetailWithTicketsInvoiceAndRemittance"/>
+  </testsuite>
+  <testsuite name="02 Orders / TC-API-011 Unknown order returns 404" id="abf3556d-934a-4ef5-aa13-f1a3d88ae213" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="02OrdersTcApi011UnknownOrderReturns404"/>
+    <testcase name="404 Not Found" time="0.002" classname="02OrdersTcApi011UnknownOrderReturns404"/>
+    <testcase name="Error names the order" time="0.002" classname="02OrdersTcApi011UnknownOrderReturns404"/>
+  </testsuite>
+  <testsuite name="02 Orders / TC-API-012 Invalid status filter returns 400" id="b8ed642a-e375-4031-ad4c-1a5da27edd65" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="02OrdersTcApi012InvalidStatusFilterReturns400"/>
+    <testcase name="400 Bad Request" time="0.003" classname="02OrdersTcApi012InvalidStatusFilterReturns400"/>
+    <testcase name="Validation error lists the bad field" time="0.003" classname="02OrdersTcApi012InvalidStatusFilterReturns400"/>
+  </testsuite>
+  <testsuite name="03 Tickets – life cycle / TC-API-013 Pick Open, unassigned SLA tickets below ₹10,000" id="3f770326-cfbf-410a-aa0d-72871b36f550" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.004">
+    <testcase name="Response time &lt; 2000 ms" time="0.004" classname="03TicketsLifeCycleTcApi013PickOpenUnassignedSlaTicketsBelow10000"/>
+    <testcase name="200 OK" time="0.004" classname="03TicketsLifeCycleTcApi013PickOpenUnassignedSlaTicketsBelow10000"/>
+    <testcase name="total matches rows" time="0.004" classname="03TicketsLifeCycleTcApi013PickOpenUnassignedSlaTicketsBelow10000"/>
+    <testcase name="Every row is an Open, unassigned SLA ticket" time="0.004" classname="03TicketsLifeCycleTcApi013PickOpenUnassignedSlaTicketsBelow10000"/>
+    <testcase name="At least 3 tickets below ₹10,000 to work with" time="0.004" classname="03TicketsLifeCycleTcApi013PickOpenUnassignedSlaTicketsBelow10000"/>
+  </testsuite>
+  <testsuite name="03 Tickets – life cycle / TC-API-014 Assign ticket to Priya K" id="c3b75be2-9ffe-422c-92fb-e810e83898c5" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.007">
+    <testcase name="Response time &lt; 2000 ms" time="0.007" classname="03TicketsLifeCycleTcApi014AssignTicketToPriyaK"/>
+    <testcase name="200 OK" time="0.007" classname="03TicketsLifeCycleTcApi014AssignTicketToPriyaK"/>
+    <testcase name="Owner is Priya K, status still Open" time="0.007" classname="03TicketsLifeCycleTcApi014AssignTicketToPriyaK"/>
+    <testcase name="Acted as Mahima R (agent)" time="0.007" classname="03TicketsLifeCycleTcApi014AssignTicketToPriyaK"/>
+  </testsuite>
+  <testsuite name="03 Tickets – life cycle / TC-API-015 Owner starts work -> In progress" id="af03c012-87f0-4cc3-89c2-7f213d4e10c8" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="03TicketsLifeCycleTcApi015OwnerStartsWorkInProgress"/>
+    <testcase name="200 OK" time="0.002" classname="03TicketsLifeCycleTcApi015OwnerStartsWorkInProgress"/>
+    <testcase name="Status In progress, started_at stamped, owner kept" time="0.002" classname="03TicketsLifeCycleTcApi015OwnerStartsWorkInProgress"/>
+  </testsuite>
+  <testsuite name="03 Tickets – life cycle / TC-API-016 Resolve a ticket below ₹10,000 -> Resolved directly" id="b66a97f4-9473-40e0-90d1-53ea10082d4d" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="03TicketsLifeCycleTcApi016ResolveATicketBelow10000ResolvedDirectly"/>
+    <testcase name="200 OK" time="0.003" classname="03TicketsLifeCycleTcApi016ResolveATicketBelow10000ResolvedDirectly"/>
+    <testcase name="No approval needed below ₹10,000" time="0.003" classname="03TicketsLifeCycleTcApi016ResolveATicketBelow10000ResolvedDirectly"/>
+    <testcase name="Status Resolved with resolved_at, code and submitter" time="0.003" classname="03TicketsLifeCycleTcApi016ResolveATicketBelow10000ResolvedDirectly"/>
+  </testsuite>
+  <testsuite name="03 Tickets – life cycle / TC-API-017 Ticket history records every step" id="1cf543f8-4d00-423a-af86-b6ba286aeedf" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="03TicketsLifeCycleTcApi017TicketHistoryRecordsEveryStep"/>
+    <testcase name="200 OK" time="0.002" classname="03TicketsLifeCycleTcApi017TicketHistoryRecordsEveryStep"/>
+    <testcase name="History: created -> assigned -> started -> resolved, in order" time="0.002" classname="03TicketsLifeCycleTcApi017TicketHistoryRecordsEveryStep"/>
+    <testcase name="Resolution logged against Priya K" time="0.002" classname="03TicketsLifeCycleTcApi017TicketHistoryRecordsEveryStep"/>
+    <testcase name="Linked order is returned" time="0.002" classname="03TicketsLifeCycleTcApi017TicketHistoryRecordsEveryStep"/>
+  </testsuite>
+  <testsuite name="03 Tickets – life cycle / TC-API-018 Escalate an Open ticket -> Escalated, priority P1" id="d573f9a2-0503-426b-bae6-bad1fc00ca7c" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="03TicketsLifeCycleTcApi018EscalateAnOpenTicketEscalatedPriorityP1"/>
+    <testcase name="200 OK" time="0.003" classname="03TicketsLifeCycleTcApi018EscalateAnOpenTicketEscalatedPriorityP1"/>
+    <testcase name="Status Escalated and priority raised to P1" time="0.003" classname="03TicketsLifeCycleTcApi018EscalateAnOpenTicketEscalatedPriorityP1"/>
+  </testsuite>
+  <testsuite name="03 Tickets – life cycle / TC-API-019 Start an Escalated ticket -> In progress, actor becomes owner" id="7ebe9aae-e7b8-4960-9acc-3f6d264f811d" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="03TicketsLifeCycleTcApi019StartAnEscalatedTicketInProgressActorBecomesOwner"/>
+    <testcase name="200 OK" time="0.002" classname="03TicketsLifeCycleTcApi019StartAnEscalatedTicketInProgressActorBecomesOwner"/>
+    <testcase name="In progress and owned by Mahima R" time="0.002" classname="03TicketsLifeCycleTcApi019StartAnEscalatedTicketInProgressActorBecomesOwner"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-020 Setup: one-row-each seller file raises two high-value tickets" id="75904bec-d575-454c-b0c5-44c2cde3b6d0" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response time &lt; 2000 ms" time="0.004" classname="04TicketsMakerCheckerTcApi020SetupOneRowEachSellerFileRaisesTwoHighValueTickets"/>
+    <testcase name="201 Created" time="0.004" classname="04TicketsMakerCheckerTcApi020SetupOneRowEachSellerFileRaisesTwoHighValueTickets"/>
+    <testcase name="Both rows held under R12 (COD above limit)" time="0.004" classname="04TicketsMakerCheckerTcApi020SetupOneRowEachSellerFileRaisesTwoHighValueTickets"/>
+    <testcase name="One ticket per held row" time="0.004" classname="04TicketsMakerCheckerTcApi020SetupOneRowEachSellerFileRaisesTwoHighValueTickets"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-021 Rule: approval flag set exactly for tickets of ₹10,000+; pick two" id="b7c5edfc-015c-4bfe-afad-24c23b9aa47e" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="04TicketsMakerCheckerTcApi021RuleApprovalFlagSetExactlyForTicketsOf10000PickTwo"/>
+    <testcase name="200 OK" time="0.003" classname="04TicketsMakerCheckerTcApi021RuleApprovalFlagSetExactlyForTicketsOf10000PickTwo"/>
+    <testcase name="needs_approval = 1 if and only if amount >= ₹10,000 (all tickets)" time="0.003" classname="04TicketsMakerCheckerTcApi021RuleApprovalFlagSetExactlyForTicketsOf10000PickTwo"/>
+    <testcase name="At least two Open, unassigned tickets of ₹10,000+" time="0.003" classname="04TicketsMakerCheckerTcApi021RuleApprovalFlagSetExactlyForTicketsOf10000PickTwo"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-022 Maker (Mahima R) starts high-value ticket A" id="8ca185af-79a8-4cff-86f2-24eba651ba71" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="04TicketsMakerCheckerTcApi022MakerMahimaRStartsHighValueTicketA"/>
+    <testcase name="200 OK" time="0.003" classname="04TicketsMakerCheckerTcApi022MakerMahimaRStartsHighValueTicketA"/>
+    <testcase name="In progress, owned by Mahima R" time="0.003" classname="04TicketsMakerCheckerTcApi022MakerMahimaRStartsHighValueTicketA"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-023 Resolve a ₹10,000+ ticket -> Pending approval (not Resolved)" id="a566faa6-4d6b-421e-a786-4066c68b23b7" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="04TicketsMakerCheckerTcApi023ResolveA10000TicketPendingApprovalNotResolved"/>
+    <testcase name="200 OK" time="0.003" classname="04TicketsMakerCheckerTcApi023ResolveA10000TicketPendingApprovalNotResolved"/>
+    <testcase name="Status is Pending approval" time="0.003" classname="04TicketsMakerCheckerTcApi023ResolveA10000TicketPendingApprovalNotResolved"/>
+    <testcase name="Not closed yet: resolved_at empty, no approver" time="0.003" classname="04TicketsMakerCheckerTcApi023ResolveA10000TicketPendingApprovalNotResolved"/>
+    <testcase name="Maker recorded as submitter" time="0.003" classname="04TicketsMakerCheckerTcApi023ResolveA10000TicketPendingApprovalNotResolved"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-024 Agent cannot approve -> 403" id="77075afd-0ac6-404e-92e3-9f2cc4fda411" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="04TicketsMakerCheckerTcApi024AgentCannotApprove403"/>
+    <testcase name="403 Forbidden" time="0.003" classname="04TicketsMakerCheckerTcApi024AgentCannotApprove403"/>
+    <testcase name="Explains only a checker can approve" time="0.003" classname="04TicketsMakerCheckerTcApi024AgentCannotApprove403"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-025 Checker reject with a 5-character note -> 400" id="09972e0a-56cd-4492-8d28-609ef5f2a62f" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="04TicketsMakerCheckerTcApi025CheckerRejectWithA5CharacterNote400"/>
+    <testcase name="400 Bad Request" time="0.002" classname="04TicketsMakerCheckerTcApi025CheckerRejectWithA5CharacterNote400"/>
+    <testcase name="Note length rule explained" time="0.002" classname="04TicketsMakerCheckerTcApi025CheckerRejectWithA5CharacterNote400"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-026 Checker rejects -> back to In progress with the reason" id="816ca016-dc77-42f4-8135-9b3b6a1d3eb8" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="04TicketsMakerCheckerTcApi026CheckerRejectsBackToInProgressWithTheReason"/>
+    <testcase name="200 OK" time="0.003" classname="04TicketsMakerCheckerTcApi026CheckerRejectsBackToInProgressWithTheReason"/>
+    <testcase name="Back to In progress with the maker still owner" time="0.003" classname="04TicketsMakerCheckerTcApi026CheckerRejectsBackToInProgressWithTheReason"/>
+    <testcase name="Rejection reason stored" time="0.003" classname="04TicketsMakerCheckerTcApi026CheckerRejectsBackToInProgressWithTheReason"/>
+    <testcase name="Acted as the checker" time="0.003" classname="04TicketsMakerCheckerTcApi026CheckerRejectsBackToInProgressWithTheReason"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-027 Maker resubmits -> Pending approval again" id="a203844b-d5dc-48e9-850b-833a437e8ee3" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="04TicketsMakerCheckerTcApi027MakerResubmitsPendingApprovalAgain"/>
+    <testcase name="200 OK" time="0.002" classname="04TicketsMakerCheckerTcApi027MakerResubmitsPendingApprovalAgain"/>
+    <testcase name="Pending approval" time="0.002" classname="04TicketsMakerCheckerTcApi027MakerResubmitsPendingApprovalAgain"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-028 Checker approves another person's resolution -> Resolved" id="64e4bfba-4516-455d-8769-404028087ba7" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="04TicketsMakerCheckerTcApi028CheckerApprovesAnotherPersonsResolutionResolved"/>
+    <testcase name="200 OK" time="0.002" classname="04TicketsMakerCheckerTcApi028CheckerApprovesAnotherPersonsResolutionResolved"/>
+    <testcase name="Resolved, approved by the checker, submitted by the maker" time="0.002" classname="04TicketsMakerCheckerTcApi028CheckerApprovesAnotherPersonsResolutionResolved"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-029 Audit trail of ticket A shows the full maker-checker loop" id="c8046906-d9c9-4262-b3bf-05959b264ce1" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="04TicketsMakerCheckerTcApi029AuditTrailOfTicketAShowsTheFullMakerCheckerLoop"/>
+    <testcase name="200 OK" time="0.002" classname="04TicketsMakerCheckerTcApi029AuditTrailOfTicketAShowsTheFullMakerCheckerLoop"/>
+    <testcase name="started -> submitted -> rejected -> submitted -> approved, by the right people" time="0.002" classname="04TicketsMakerCheckerTcApi029AuditTrailOfTicketAShowsTheFullMakerCheckerLoop"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-030 Checker starts high-value ticket B" id="2deafb53-cc1d-4699-adf0-69048a5c19fb" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="04TicketsMakerCheckerTcApi030CheckerStartsHighValueTicketB"/>
+    <testcase name="200 OK" time="0.002" classname="04TicketsMakerCheckerTcApi030CheckerStartsHighValueTicketB"/>
+    <testcase name="In progress, owned by the checker" time="0.002" classname="04TicketsMakerCheckerTcApi030CheckerStartsHighValueTicketB"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-031 Checker resolves ticket B herself -> Pending approval" id="f9038e7f-ba0e-4bdf-a080-1410863ba1df" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="04TicketsMakerCheckerTcApi031CheckerResolvesTicketBHerselfPendingApproval"/>
+    <testcase name="200 OK" time="0.003" classname="04TicketsMakerCheckerTcApi031CheckerResolvesTicketBHerselfPendingApproval"/>
+    <testcase name="Pending approval, submitted by the checker" time="0.003" classname="04TicketsMakerCheckerTcApi031CheckerResolvesTicketBHerselfPendingApproval"/>
+  </testsuite>
+  <testsuite name="04 Tickets – maker-checker / TC-API-032 Checker approving her own submission -> 403" id="979cebbd-0aa0-4b16-a0d4-d59d3e30b6b0" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="Response time &lt; 2000 ms" time="0.001" classname="04TicketsMakerCheckerTcApi032CheckerApprovingHerOwnSubmission403"/>
+    <testcase name="403 Forbidden" time="0.001" classname="04TicketsMakerCheckerTcApi032CheckerApprovingHerOwnSubmission403"/>
+    <testcase name="Four-eyes rule explained" time="0.001" classname="04TicketsMakerCheckerTcApi032CheckerApprovingHerOwnSubmission403"/>
+  </testsuite>
+  <testsuite name="05 Tickets – negative / TC-API-033 Unknown ticket -> 404" id="10f42410-48b3-4fe6-a2a1-bd11189282ff" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="05TicketsNegativeTcApi033UnknownTicket404"/>
+    <testcase name="404 Not Found" time="0.002" classname="05TicketsNegativeTcApi033UnknownTicket404"/>
+    <testcase name="Error names the ticket" time="0.002" classname="05TicketsNegativeTcApi033UnknownTicket404"/>
+  </testsuite>
+  <testsuite name="05 Tickets – negative / TC-API-034 Unknown action -> 400 with validation issues" id="41bd6be8-686a-4a66-ac90-ddce1db594f6" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="05TicketsNegativeTcApi034UnknownAction400WithValidationIssues"/>
+    <testcase name="400 Bad Request" time="0.002" classname="05TicketsNegativeTcApi034UnknownAction400WithValidationIssues"/>
+    <testcase name="Zod error shape: error + issues[]" time="0.002" classname="05TicketsNegativeTcApi034UnknownAction400WithValidationIssues"/>
+  </testsuite>
+  <testsuite name="05 Tickets – negative / TC-API-035 Resolve with a 5-character note -> 400" id="61e9e421-2164-407b-9ae4-16c466663f88" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="05TicketsNegativeTcApi035ResolveWithA5CharacterNote400"/>
+    <testcase name="400 Bad Request" time="0.002" classname="05TicketsNegativeTcApi035ResolveWithA5CharacterNote400"/>
+    <testcase name="Note length rule explained" time="0.002" classname="05TicketsNegativeTcApi035ResolveWithA5CharacterNote400"/>
+  </testsuite>
+  <testsuite name="05 Tickets – negative / TC-API-036 Resolve with a reason code from another ticket type -> 400" id="a5b00ff3-fec5-416f-b3d4-d48a2d4b62d1" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="Response time &lt; 2000 ms" time="0.001" classname="05TicketsNegativeTcApi036ResolveWithAReasonCodeFromAnotherTicketType400"/>
+    <testcase name="400 Bad Request" time="0.001" classname="05TicketsNegativeTcApi036ResolveWithAReasonCodeFromAnotherTicketType400"/>
+    <testcase name="Error lists the valid SLA codes" time="0.001" classname="05TicketsNegativeTcApi036ResolveWithAReasonCodeFromAnotherTicketType400"/>
+  </testsuite>
+  <testsuite name="05 Tickets – negative / TC-API-037 Non-owner agent resolves -> 403" id="f396e401-69a2-402c-9a1c-7a0c7b72fe0c" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="Response time &lt; 2000 ms" time="0.001" classname="05TicketsNegativeTcApi037NonOwnerAgentResolves403"/>
+    <testcase name="403 Forbidden" time="0.001" classname="05TicketsNegativeTcApi037NonOwnerAgentResolves403"/>
+    <testcase name="Error names the owner" time="0.001" classname="05TicketsNegativeTcApi037NonOwnerAgentResolves403"/>
+  </testsuite>
+  <testsuite name="05 Tickets – negative / TC-API-038 Start an In progress ticket -> 409" id="244b1f90-373b-48ef-bb3c-44a808ad6a0c" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="05TicketsNegativeTcApi038StartAnInProgressTicket409"/>
+    <testcase name="409 Conflict" time="0.002" classname="05TicketsNegativeTcApi038StartAnInProgressTicket409"/>
+    <testcase name="Error states the current status" time="0.002" classname="05TicketsNegativeTcApi038StartAnInProgressTicket409"/>
+  </testsuite>
+  <testsuite name="05 Tickets – negative / TC-API-039 Resolve an Open ticket (never started) -> 409" id="ae9178a2-b5ae-4f91-b071-46f896f7595b" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="Response time &lt; 2000 ms" time="0.001" classname="05TicketsNegativeTcApi039ResolveAnOpenTicketNeverStarted409"/>
+    <testcase name="409 Conflict" time="0.001" classname="05TicketsNegativeTcApi039ResolveAnOpenTicketNeverStarted409"/>
+    <testcase name="Error explains only In progress can be resolved" time="0.001" classname="05TicketsNegativeTcApi039ResolveAnOpenTicketNeverStarted409"/>
+  </testsuite>
+  <testsuite name="05 Tickets – negative / TC-API-040 Escalate a Resolved ticket -> 409" id="3596d71c-c917-4060-be7a-91d99916b9e5" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="Response time &lt; 2000 ms" time="0.001" classname="05TicketsNegativeTcApi040EscalateAResolvedTicket409"/>
+    <testcase name="409 Conflict" time="0.001" classname="05TicketsNegativeTcApi040EscalateAResolvedTicket409"/>
+    <testcase name="Error states it is Resolved" time="0.001" classname="05TicketsNegativeTcApi040EscalateAResolvedTicket409"/>
+  </testsuite>
+  <testsuite name="05 Tickets – negative / TC-API-041 Checker approves a ticket that is not Pending approval -> 409" id="336194f5-cf3f-4259-9511-9216f77a7250" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="05TicketsNegativeTcApi041CheckerApprovesATicketThatIsNotPendingApproval409"/>
+    <testcase name="409 Conflict" time="0.002" classname="05TicketsNegativeTcApi041CheckerApprovesATicketThatIsNotPendingApproval409"/>
+    <testcase name="Error states the current status" time="0.002" classname="05TicketsNegativeTcApi041CheckerApprovesATicketThatIsNotPendingApproval409"/>
+  </testsuite>
+  <testsuite name="05 Tickets – negative / TC-API-042 Unknown role/name headers fall back to the default agent" id="b3cba63a-6b4e-4359-b0cd-9696390f4337" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="Response time &lt; 2000 ms" time="0.001" classname="05TicketsNegativeTcApi042UnknownRoleNameHeadersFallBackToTheDefaultAgent"/>
+    <testcase name="200 OK" time="0.001" classname="05TicketsNegativeTcApi042UnknownRoleNameHeadersFallBackToTheDefaultAgent"/>
+    <testcase name="Not elevated: acted as Mahima R, agent" time="0.001" classname="05TicketsNegativeTcApi042UnknownRoleNameHeadersFallBackToTheDefaultAgent"/>
+  </testsuite>
+  <testsuite name="06 Seller file (batches) / TC-API-043 Download today's sample seller file" id="314e3ab2-e46b-48c8-ac21-3b95606d0a67" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.005">
+    <testcase name="Response time &lt; 2000 ms" time="0.005" classname="06SellerFileBatchesTcApi043DownloadTodaysSampleSellerFile"/>
+    <testcase name="200 OK" time="0.005" classname="06SellerFileBatchesTcApi043DownloadTodaysSampleSellerFile"/>
+    <testcase name="Served as a CSV attachment" time="0.005" classname="06SellerFileBatchesTcApi043DownloadTodaysSampleSellerFile"/>
+    <testcase name="Header has the 11 expected columns" time="0.005" classname="06SellerFileBatchesTcApi043DownloadTodaysSampleSellerFile"/>
+    <testcase name="52 data rows (40 good + 1 bad per rule)" time="0.005" classname="06SellerFileBatchesTcApi043DownloadTodaysSampleSellerFile"/>
+  </testsuite>
+  <testsuite name="06 Seller file (batches) / TC-API-044 Dry run validates without saving" id="788edc83-78bf-4b02-953e-51b8cbff3730" timestamp="2026-12-05T09:00:17.129Z" tests="18" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="200 OK (not 201: nothing created)" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="committed=false, no batch ID, no tickets" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="52 rows: 40 valid, 12 held" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R01" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R02" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R03" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R04" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R05" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R06" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R07" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R08" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R09" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R10" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R11" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="byRule includes R12" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="Each held row carries errors and no order; each good row an order and no errors" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+    <testcase name="Messy-but-valid values were auto-fixed (e.g. dates, ₹ amounts, city spellings)" time="0.003" classname="06SellerFileBatchesTcApi044DryRunValidatesWithoutSaving"/>
+  </testsuite>
+  <testsuite name="06 Seller file (batches) / TC-API-045 Dry run left the database unchanged" id="ae5e26ec-ff57-437c-82b4-9d92d2ee0e35" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="06SellerFileBatchesTcApi045DryRunLeftTheDatabaseUnchanged"/>
+    <testcase name="200 OK" time="0.002" classname="06SellerFileBatchesTcApi045DryRunLeftTheDatabaseUnchanged"/>
+    <testcase name="batches, orders and tickets counts unchanged" time="0.002" classname="06SellerFileBatchesTcApi045DryRunLeftTheDatabaseUnchanged"/>
+  </testsuite>
+  <testsuite name="06 Seller file (batches) / TC-API-046 Commit the file -> 201, good rows saved, bad rows ticketed" id="9895bc7f-4c55-4e60-830a-f695617d8476" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Response time &lt; 2000 ms" time="0.010" classname="06SellerFileBatchesTcApi046CommitTheFile201GoodRowsSavedBadRowsTicketed"/>
+    <testcase name="201 Created" time="0.010" classname="06SellerFileBatchesTcApi046CommitTheFile201GoodRowsSavedBadRowsTicketed"/>
+    <testcase name="committed=true with a batch ID" time="0.010" classname="06SellerFileBatchesTcApi046CommitTheFile201GoodRowsSavedBadRowsTicketed"/>
+    <testcase name="Exactly one VALIDATION ticket per held row" time="0.010" classname="06SellerFileBatchesTcApi046CommitTheFile201GoodRowsSavedBadRowsTicketed"/>
+  </testsuite>
+  <testsuite name="06 Seller file (batches) / TC-API-047 Held rows are in the work queue as Open VALIDATION tickets" id="ede7746c-0d85-4b1c-bc77-900be001da6d" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="06SellerFileBatchesTcApi047HeldRowsAreInTheWorkQueueAsOpenValidationTickets"/>
+    <testcase name="200 OK" time="0.002" classname="06SellerFileBatchesTcApi047HeldRowsAreInTheWorkQueueAsOpenValidationTickets"/>
+    <testcase name="One ticket per held row of this batch" time="0.002" classname="06SellerFileBatchesTcApi047HeldRowsAreInTheWorkQueueAsOpenValidationTickets"/>
+    <testcase name="Each ticket: Open, unassigned, P2, linked to the batch and row" time="0.002" classname="06SellerFileBatchesTcApi047HeldRowsAreInTheWorkQueueAsOpenValidationTickets"/>
+    <testcase name="Ticket rule code = first error of its row" time="0.002" classname="06SellerFileBatchesTcApi047HeldRowsAreInTheWorkQueueAsOpenValidationTickets"/>
+  </testsuite>
+  <testsuite name="06 Seller file (batches) / TC-API-048 Re-sending the same file: every order ID is now a duplicate (R02)" id="3f7d3d1d-27fa-460a-bbd4-b46f72d5d438" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="06SellerFileBatchesTcApi048ReSendingTheSameFileEveryOrderIdIsNowADuplicateR02"/>
+    <testcase name="200 OK" time="0.002" classname="06SellerFileBatchesTcApi048ReSendingTheSameFileEveryOrderIdIsNowADuplicateR02"/>
+    <testcase name="No row is accepted the second time" time="0.002" classname="06SellerFileBatchesTcApi048ReSendingTheSameFileEveryOrderIdIsNowADuplicateR02"/>
+    <testcase name="The 40 previously accepted rows are flagged R02" time="0.002" classname="06SellerFileBatchesTcApi048ReSendingTheSameFileEveryOrderIdIsNowADuplicateR02"/>
+  </testsuite>
+  <testsuite name="06 Seller file (batches) / TC-API-049 Multipart upload of a stale file (dry run)" id="8e7a154e-cb17-46c9-8e5e-4944b6bdbf1c" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.006">
+    <testcase name="Response time &lt; 2000 ms" time="0.006" classname="06SellerFileBatchesTcApi049MultipartUploadOfAStaleFileDryRun"/>
+    <testcase name="200 OK" time="0.006" classname="06SellerFileBatchesTcApi049MultipartUploadOfAStaleFileDryRun"/>
+    <testcase name="3 rows read from the multipart field" time="0.006" classname="06SellerFileBatchesTcApi049MultipartUploadOfAStaleFileDryRun"/>
+    <testcase name="Every row is older than 30 days (R05); errors add up per row (+R08 unknown city, +R10 unknown courier)" time="0.006" classname="06SellerFileBatchesTcApi049MultipartUploadOfAStaleFileDryRun"/>
+  </testsuite>
+  <testsuite name="06 Seller file (batches) / TC-API-050 Empty file -> 400" id="690899ac-fd74-4ec6-bd8c-1f9a3e61a01d" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="06SellerFileBatchesTcApi050EmptyFile400"/>
+    <testcase name="400 Bad Request" time="0.003" classname="06SellerFileBatchesTcApi050EmptyFile400"/>
+    <testcase name="Error says the file is empty" time="0.003" classname="06SellerFileBatchesTcApi050EmptyFile400"/>
+  </testsuite>
+  <testsuite name="06 Seller file (batches) / TC-API-051 File with missing columns -> 400" id="dc1b2956-af8d-48f6-b1a8-c7132c9d2c48" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="06SellerFileBatchesTcApi051FileWithMissingColumns400"/>
+    <testcase name="400 Bad Request" time="0.003" classname="06SellerFileBatchesTcApi051FileWithMissingColumns400"/>
+    <testcase name="Error lists the missing columns" time="0.003" classname="06SellerFileBatchesTcApi051FileWithMissingColumns400"/>
+  </testsuite>
+  <testsuite name="07 Invoice OCR / TC-API-052 List pending invoices; pick one clean and one with a wrong amount" id="834e4ae8-f21d-451e-b1d8-8673997a0d26" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="07InvoiceOcrTcApi052ListPendingInvoicesPickOneCleanAndOneWithAWrongAmount"/>
+    <testcase name="200 OK" time="0.003" classname="07InvoiceOcrTcApi052ListPendingInvoicesPickOneCleanAndOneWithAWrongAmount"/>
+    <testcase name="All rows Pending and not yet checked" time="0.003" classname="07InvoiceOcrTcApi052ListPendingInvoicesPickOneCleanAndOneWithAWrongAmount"/>
+    <testcase name="Every invoice is for a COD order above ₹3,000" time="0.003" classname="07InvoiceOcrTcApi052ListPendingInvoicesPickOneCleanAndOneWithAWrongAmount"/>
+    <testcase name="Found a clean invoice and one with a wrong amount" time="0.003" classname="07InvoiceOcrTcApi052ListPendingInvoicesPickOneCleanAndOneWithAWrongAmount"/>
+  </testsuite>
+  <testsuite name="07 Invoice OCR / TC-API-053 Invoice image is a PNG" id="cd3b9a88-a455-4aad-b03b-4197e992bf2d" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.045">
+    <testcase name="Response time &lt; 2000 ms" time="0.045" classname="07InvoiceOcrTcApi053InvoiceImageIsAPng"/>
+    <testcase name="200 OK" time="0.045" classname="07InvoiceOcrTcApi053InvoiceImageIsAPng"/>
+    <testcase name="Content-Type image/png" time="0.045" classname="07InvoiceOcrTcApi053InvoiceImageIsAPng"/>
+    <testcase name="Body is not empty" time="0.045" classname="07InvoiceOcrTcApi053InvoiceImageIsAPng"/>
+  </testsuite>
+  <testsuite name="07 Invoice OCR / TC-API-054 (OCR) Verify a clean invoice -> Verified" id="620a750b-732d-4c95-adbf-14b4caf79b42" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.537">
+    <testcase name="200 OK" time="0.537" classname="07InvoiceOcrTcApi054OcrVerifyACleanInvoiceVerified"/>
+    <testcase name="OCR finishes within 15 s" time="0.537" classname="07InvoiceOcrTcApi054OcrVerifyACleanInvoiceVerified"/>
+    <testcase name="Outcome Verified, no ticket raised" time="0.537" classname="07InvoiceOcrTcApi054OcrVerifyACleanInvoiceVerified"/>
+    <testcase name="All three checks pass: order reference, customer name, amount" time="0.537" classname="07InvoiceOcrTcApi054OcrVerifyACleanInvoiceVerified"/>
+    <testcase name="OCR metadata returned" time="0.537" classname="07InvoiceOcrTcApi054OcrVerifyACleanInvoiceVerified"/>
+  </testsuite>
+  <testsuite name="07 Invoice OCR / TC-API-055 (OCR) Verify an invoice with a wrong amount -> Mismatch + DOCUMENT ticket" id="b7c2c053-45b3-49fd-b4d5-dd7eb9e8b42c" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.541">
+    <testcase name="200 OK" time="0.541" classname="07InvoiceOcrTcApi055OcrVerifyAnInvoiceWithAWrongAmountMismatchDocumentTicket"/>
+    <testcase name="OCR finishes within 15 s" time="0.541" classname="07InvoiceOcrTcApi055OcrVerifyAnInvoiceWithAWrongAmountMismatchDocumentTicket"/>
+    <testcase name="Outcome Mismatch with a ticket" time="0.541" classname="07InvoiceOcrTcApi055OcrVerifyAnInvoiceWithAWrongAmountMismatchDocumentTicket"/>
+    <testcase name="Only the Amount check fails" time="0.541" classname="07InvoiceOcrTcApi055OcrVerifyAnInvoiceWithAWrongAmountMismatchDocumentTicket"/>
+  </testsuite>
+  <testsuite name="07 Invoice OCR / TC-API-056 Mismatch ticket is a P2 DOCUMENT ticket for the order" id="21cc2b2e-e56a-46c1-8b29-b068499e37ed" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="07InvoiceOcrTcApi056MismatchTicketIsAP2DocumentTicketForTheOrder"/>
+    <testcase name="200 OK" time="0.002" classname="07InvoiceOcrTcApi056MismatchTicketIsAP2DocumentTicketForTheOrder"/>
+    <testcase name="Type DOCUMENT, rule DOC_MISMATCH, P2, Open" time="0.002" classname="07InvoiceOcrTcApi056MismatchTicketIsAP2DocumentTicketForTheOrder"/>
+    <testcase name="Ticket points back to the document" time="0.002" classname="07InvoiceOcrTcApi056MismatchTicketIsAP2DocumentTicketForTheOrder"/>
+  </testsuite>
+  <testsuite name="07 Invoice OCR / TC-API-057 Verified invoice releases the order (Placed -> Packed)" id="cbe14989-f20f-44c4-9004-cceb68fbd2c7" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="07InvoiceOcrTcApi057VerifiedInvoiceReleasesTheOrderPlacedPacked"/>
+    <testcase name="200 OK" time="0.002" classname="07InvoiceOcrTcApi057VerifiedInvoiceReleasesTheOrderPlacedPacked"/>
+    <testcase name="Document Verified and stamped with checker" time="0.002" classname="07InvoiceOcrTcApi057VerifiedInvoiceReleasesTheOrderPlacedPacked"/>
+    <testcase name="Order moved to Packed" time="0.002" classname="07InvoiceOcrTcApi057VerifiedInvoiceReleasesTheOrderPlacedPacked"/>
+  </testsuite>
+  <testsuite name="07 Invoice OCR / TC-API-058 Upload a non-image scan for OCR -> 415" id="1172083f-10b3-4c93-b3c5-c5d423009c3d" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="07InvoiceOcrTcApi058UploadANonImageScanForOcr415"/>
+    <testcase name="415 Unsupported Media Type" time="0.003" classname="07InvoiceOcrTcApi058UploadANonImageScanForOcr415"/>
+    <testcase name="Error says PNG or JPG only" time="0.003" classname="07InvoiceOcrTcApi058UploadANonImageScanForOcr415"/>
+  </testsuite>
+  <testsuite name="07 Invoice OCR / TC-API-059 Verify an already-checked invoice -> 409" id="12c07be4-cf28-44b3-9a13-31e6a8f8666d" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="07InvoiceOcrTcApi059VerifyAnAlreadyCheckedInvoice409"/>
+    <testcase name="409 Conflict" time="0.002" classname="07InvoiceOcrTcApi059VerifyAnAlreadyCheckedInvoice409"/>
+    <testcase name="Error says it was already checked" time="0.002" classname="07InvoiceOcrTcApi059VerifyAnAlreadyCheckedInvoice409"/>
+  </testsuite>
+  <testsuite name="08 COD reconciliation / TC-API-060 Download today's sample remittance file" id="555e8578-1549-4fcc-b153-67424e8488ce" timestamp="2026-12-05T09:00:17.129Z" tests="6" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="08CodReconciliationTcApi060DownloadTodaysSampleRemittanceFile"/>
+    <testcase name="200 OK" time="0.002" classname="08CodReconciliationTcApi060DownloadTodaysSampleRemittanceFile"/>
+    <testcase name="Served as a CSV attachment" time="0.002" classname="08CodReconciliationTcApi060DownloadTodaysSampleRemittanceFile"/>
+    <testcase name="Header is remittance_date,courier,awb,cod_amount,utr" time="0.002" classname="08CodReconciliationTcApi060DownloadTodaysSampleRemittanceFile"/>
+    <testcase name="Has data rows" time="0.002" classname="08CodReconciliationTcApi060DownloadTodaysSampleRemittanceFile"/>
+    <testcase name="remittance_date on every line = the file's IST date (regression for API-BUG-01)" time="0.002" classname="08CodReconciliationTcApi060DownloadTodaysSampleRemittanceFile"/>
+  </testsuite>
+  <testsuite name="08 COD reconciliation / TC-API-061 Upload remittance -> 201 with match summary" id="6a6586fe-b9bf-4d84-bbbe-eebea373fbdd" timestamp="2026-12-05T09:00:17.129Z" tests="8" failures="0" errors="0" time="0.007">
+    <testcase name="Response time &lt; 2000 ms" time="0.007" classname="08CodReconciliationTcApi061UploadRemittance201WithMatchSummary"/>
+    <testcase name="201 Created" time="0.007" classname="08CodReconciliationTcApi061UploadRemittance201WithMatchSummary"/>
+    <testcase name="Run ID returned" time="0.007" classname="08CodReconciliationTcApi061UploadRemittance201WithMatchSummary"/>
+    <testcase name="Every line of the file is classified" time="0.007" classname="08CodReconciliationTcApi061UploadRemittance201WithMatchSummary"/>
+    <testcase name="The sample's fake AWB is reported as Unknown AWB" time="0.007" classname="08CodReconciliationTcApi061UploadRemittance201WithMatchSummary"/>
+    <testcase name="Most lines match" time="0.007" classname="08CodReconciliationTcApi061UploadRemittance201WithMatchSummary"/>
+    <testcase name="Expected total = sum of expected amounts on matched/short/excess/not-remitted lines" time="0.007" classname="08CodReconciliationTcApi061UploadRemittance201WithMatchSummary"/>
+    <testcase name="At most one ticket per gap (and at least the Unknown AWB one)" time="0.007" classname="08CodReconciliationTcApi061UploadRemittance201WithMatchSummary"/>
+  </testsuite>
+  <testsuite name="08 COD reconciliation / TC-API-062 Run detail lists every line with its status" id="68127e0d-0cce-4f05-b75e-6467e4187404" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="08CodReconciliationTcApi062RunDetailListsEveryLineWithItsStatus"/>
+    <testcase name="200 OK" time="0.003" classname="08CodReconciliationTcApi062RunDetailListsEveryLineWithItsStatus"/>
+    <testcase name="Run header matches the upload summary" time="0.003" classname="08CodReconciliationTcApi062RunDetailListsEveryLineWithItsStatus"/>
+    <testcase name="Line statuses come from the allowed set" time="0.003" classname="08CodReconciliationTcApi062RunDetailListsEveryLineWithItsStatus"/>
+  </testsuite>
+  <testsuite name="08 COD reconciliation / TC-API-063 Same file again: paid lines become Duplicate, no duplicate tickets" id="a94afde3-0a1f-407d-98c1-677a9b46ef9f" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="08CodReconciliationTcApi063SameFileAgainPaidLinesBecomeDuplicateNoDuplicateTickets"/>
+    <testcase name="201 Created" time="0.003" classname="08CodReconciliationTcApi063SameFileAgainPaidLinesBecomeDuplicateNoDuplicateTickets"/>
+    <testcase name="Nothing is matched twice" time="0.003" classname="08CodReconciliationTcApi063SameFileAgainPaidLinesBecomeDuplicateNoDuplicateTickets"/>
+    <testcase name="Every line paid in the first run is now a Duplicate" time="0.003" classname="08CodReconciliationTcApi063SameFileAgainPaidLinesBecomeDuplicateNoDuplicateTickets"/>
+    <testcase name="Only the new Unknown AWB ticket is raised (open RECON tickets are not duplicated, bug #1)" time="0.003" classname="08CodReconciliationTcApi063SameFileAgainPaidLinesBecomeDuplicateNoDuplicateTickets"/>
+  </testsuite>
+  <testsuite name="08 COD reconciliation / TC-API-064 Empty remittance file -> 400" id="8f8a59fd-c184-486b-8703-67ea59b13f23" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="08CodReconciliationTcApi064EmptyRemittanceFile400"/>
+    <testcase name="400 Bad Request" time="0.002" classname="08CodReconciliationTcApi064EmptyRemittanceFile400"/>
+    <testcase name="Error says the file has no rows" time="0.002" classname="08CodReconciliationTcApi064EmptyRemittanceFile400"/>
+  </testsuite>
+  <testsuite name="09 Reports / TC-API-065 Open tickets report (CSV)" id="7e98a8ad-be05-4413-b332-b7457ef8a84f" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="09ReportsTcApi065OpenTicketsReportCsv"/>
+    <testcase name="200 OK" time="0.003" classname="09ReportsTcApi065OpenTicketsReportCsv"/>
+    <testcase name="text/csv attachment named open-tickets_&lt;date>.csv" time="0.003" classname="09ReportsTcApi065OpenTicketsReportCsv"/>
+    <testcase name="Header row" time="0.003" classname="09ReportsTcApi065OpenTicketsReportCsv"/>
+  </testsuite>
+  <testsuite name="09 Reports / TC-API-066 Open tickets report (JSON) excludes resolved work" id="36f611cb-7e32-4f4b-8480-cdb6a7b84233" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="09ReportsTcApi066OpenTicketsReportJsonExcludesResolvedWork"/>
+    <testcase name="200 OK and JSON" time="0.002" classname="09ReportsTcApi066OpenTicketsReportJsonExcludesResolvedWork"/>
+    <testcase name="No Resolved ticket in the report" time="0.002" classname="09ReportsTcApi066OpenTicketsReportJsonExcludesResolvedWork"/>
+    <testcase name="tat_state is OVERDUE, DUE SOON or ON TRACK" time="0.002" classname="09ReportsTcApi066OpenTicketsReportJsonExcludesResolvedWork"/>
+    <testcase name="Approved ticket A is gone; self-submitted ticket B is still open" time="0.002" classname="09ReportsTcApi066OpenTicketsReportJsonExcludesResolvedWork"/>
+  </testsuite>
+  <testsuite name="09 Reports / TC-API-067 Courier scorecard (CSV)" id="f440d3e5-83b3-4601-82c0-2e9d925ba46e" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="09ReportsTcApi067CourierScorecardCsv"/>
+    <testcase name="200 OK" time="0.002" classname="09ReportsTcApi067CourierScorecardCsv"/>
+    <testcase name="Content-Type text/csv" time="0.002" classname="09ReportsTcApi067CourierScorecardCsv"/>
+    <testcase name="Header + one row per courier (5)" time="0.002" classname="09ReportsTcApi067CourierScorecardCsv"/>
+  </testsuite>
+  <testsuite name="09 Reports / TC-API-068 Audit log (JSON) records the maker-checker decisions" id="88ca9993-1741-4fa1-a9c3-e76bdf736ff2" timestamp="2026-12-05T09:00:17.129Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Response time &lt; 2000 ms" time="0.003" classname="09ReportsTcApi068AuditLogJsonRecordsTheMakerCheckerDecisions"/>
+    <testcase name="200 OK" time="0.003" classname="09ReportsTcApi068AuditLogJsonRecordsTheMakerCheckerDecisions"/>
+    <testcase name="Newest first" time="0.003" classname="09ReportsTcApi068AuditLogJsonRecordsTheMakerCheckerDecisions"/>
+    <testcase name="Approval of ticket A by the checker is logged" time="0.003" classname="09ReportsTcApi068AuditLogJsonRecordsTheMakerCheckerDecisions"/>
+    <testcase name="Batch upload and remittance upload are logged" time="0.003" classname="09ReportsTcApi068AuditLogJsonRecordsTheMakerCheckerDecisions"/>
+  </testsuite>
+  <testsuite name="09 Reports / TC-API-069 Unknown report -> 404" id="b31b0a26-9aca-4c6f-9a57-9e4cf24d4062" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="09ReportsTcApi069UnknownReport404"/>
+    <testcase name="404 Not Found" time="0.002" classname="09ReportsTcApi069UnknownReport404"/>
+    <testcase name="Error lists the available reports" time="0.002" classname="09ReportsTcApi069UnknownReport404"/>
+  </testsuite>
+  <testsuite name="10 Regressions / TC-API-070 Assign to someone who is not on the team -> 400" id="edd66d80-5ae2-4979-9437-04008c72cdbb" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="Response time &lt; 2000 ms" time="0.001" classname="10RegressionsTcApi070AssignToSomeoneWhoIsNotOnTheTeam400"/>
+    <testcase name="400 Bad Request" time="0.001" classname="10RegressionsTcApi070AssignToSomeoneWhoIsNotOnTheTeam400"/>
+    <testcase name="Error lists who can own a ticket" time="0.001" classname="10RegressionsTcApi070AssignToSomeoneWhoIsNotOnTheTeam400"/>
+  </testsuite>
+  <testsuite name="10 Regressions / TC-API-071 Escalate a P2 ticket -> P1 and due within 4 hours" id="158f839a-26d7-4af3-85cb-eb3129026000" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response time &lt; 2000 ms" time="0.005" classname="10RegressionsTcApi071EscalateAP2TicketP1AndDueWithin4Hours"/>
+    <testcase name="200 OK" time="0.005" classname="10RegressionsTcApi071EscalateAP2TicketP1AndDueWithin4Hours"/>
+    <testcase name="Escalated and P1" time="0.005" classname="10RegressionsTcApi071EscalateAP2TicketP1AndDueWithin4Hours"/>
+    <testcase name="Due time is at most 4 hours from now (P1 TAT)" time="0.005" classname="10RegressionsTcApi071EscalateAP2TicketP1AndDueWithin4Hours"/>
+  </testsuite>
+  <testsuite name="10 Regressions / TC-API-072 Excess COD payments below ₹10,000 are P3" id="920b23c6-42cd-40fa-a8b6-804e7c15d6c1" timestamp="2026-12-05T09:00:17.129Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="10RegressionsTcApi072ExcessCodPaymentsBelow10000AreP3"/>
+    <testcase name="200 OK" time="0.002" classname="10RegressionsTcApi072ExcessCodPaymentsBelow10000AreP3"/>
+    <testcase name="There is at least one such ticket" time="0.002" classname="10RegressionsTcApi072ExcessCodPaymentsBelow10000AreP3"/>
+    <testcase name="Every one of them is P3 (48 h TAT)" time="0.002" classname="10RegressionsTcApi072ExcessCodPaymentsBelow10000AreP3"/>
+  </testsuite>
+  <testsuite name="10 Regressions / TC-API-073 Courier file with a negative amount -> 400" id="76748e57-1255-44be-a71a-00b8167438a0" timestamp="2026-12-05T09:00:17.129Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response time &lt; 2000 ms" time="0.002" classname="10RegressionsTcApi073CourierFileWithANegativeAmount400"/>
+    <testcase name="400 Bad Request" time="0.002" classname="10RegressionsTcApi073CourierFileWithANegativeAmount400"/>
+    <testcase name="Error names the line and the amount" time="0.002" classname="10RegressionsTcApi073CourierFileWithANegativeAmount400"/>
+  </testsuite>
+</testsuites>

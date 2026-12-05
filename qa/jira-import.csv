@@ -1,0 +1,91 @@
+Issue Type,Summary,Description,Priority,Labels,Status,External ID
+Story,REQ-01 Overview,"As a team lead, I want one screen with today's numbers and the most urgent tickets, so I know where to start.
+
+Acceptance: test cases TC-OV-01, TC-OV-02, TC-OV-03, TC-OV-04 pass.",Medium,last-mile-ops-desk,Done,REQ-01
+Story,REQ-02 Work queue,"As an agent, I want one queue with owners, priorities and TAT deadlines, so nothing is forgotten.
+
+Acceptance: test cases TC-TK-01, TC-TK-02, TC-TK-03, TC-TK-04, TC-TK-06, TC-TK-07, TC-TK-08, TC-TK-09, TC-TK-18 pass.",Medium,last-mile-ops-desk,Done,REQ-02
+Story,REQ-03 Ticket life cycle,"As an agent, I want a fixed set of steps (start, resolve with a reason, escalate), so every ticket is handled the same way.
+
+Acceptance: test cases TC-TK-10, TC-TK-11, TC-TK-12, TC-TK-13, TC-TK-14, TC-TK-15, TC-TK-16, TC-TK-19 pass.",Medium,last-mile-ops-desk,Done,REQ-03
+Story,REQ-04 Maker-checker,"As a team lead, I want to approve any fix on an order worth ₹10,000 or more, so one person cannot close a costly case alone.
+
+Acceptance: test cases TC-OV-05, TC-TK-05, TC-MC-01, TC-MC-02, TC-MC-03, TC-MC-04, TC-MC-05, TC-MC-06, TC-MC-08 pass.",Medium,last-mile-ops-desk,Done,REQ-04
+Story,REQ-05 SLA watch,"As a team lead, I want a ticket raised when an order is close to or past its delivery promise, so late orders are chased before the customer complains.
+
+Acceptance: test cases TC-SLA-01, TC-SLA-02, TC-SLA-03, TC-SLA-04, TC-SLA-05, TC-SLA-06, TC-SLA-07 pass.",Medium,last-mile-ops-desk,Done,REQ-05
+Story,REQ-06 Seller file checks,"As an agent, I want the seller's daily order file checked against 12 rules, so bad rows never reach the courier.
+
+Acceptance: test cases TC-BAT-01, TC-BAT-02, TC-BAT-03, TC-BAT-04, TC-BAT-05, TC-BAT-07, TC-BAT-08, TC-BAT-09, TC-BAT-10, TC-BAT-11, TC-BAT-12, TC-BAT-13, TC-BAT-14, TC-BAT-15, TC-BAT-16, TC-BAT-17, TC-BAT-18, TC-BAT-19 pass.",Medium,last-mile-ops-desk,Done,REQ-06
+Story,REQ-07 Seller file auto-fixes,"As an agent, I want small format problems fixed automatically, so I only spend time on real problems.
+
+Acceptance: test cases TC-BAT-20, TC-BAT-21, TC-BAT-22 pass.",Medium,last-mile-ops-desk,Done,REQ-07
+Story,REQ-08 Invoice check,"As an agent, I want the invoice of every COD order above ₹3,000 read and compared with the order, so wrong invoices are caught before dispatch.
+
+Acceptance: test cases TC-DOC-01, TC-DOC-02, TC-DOC-03, TC-DOC-04, TC-DOC-05, TC-DOC-06, TC-DOC-07 pass.",Medium,last-mile-ops-desk,Done,REQ-08
+Story,REQ-09 COD reconciliation,"As a finance user, I want the courier's COD payment file matched with delivered orders, so every rupee short, extra or missing is found.
+
+Acceptance: test cases TC-REC-01, TC-REC-02, TC-REC-03, TC-REC-04, TC-REC-05, TC-REC-06, TC-REC-08, TC-REC-07, TC-REC-09 pass.",Medium,last-mile-ops-desk,Done,REQ-09
+Story,REQ-10 Orders,"As an agent, I want to search any order and see its tickets, invoice and COD payment together.
+
+Acceptance: test cases TC-ORD-01, TC-ORD-02, TC-ORD-03, TC-ORD-04, TC-ORD-05 pass.",Medium,last-mile-ops-desk,Done,REQ-10
+Story,REQ-11 Insights,"As a team lead, I want the 2025 history summarised by month, courier, region and reason, so I can see patterns.
+
+Acceptance: test cases TC-INS-01, TC-INS-02 pass.",Medium,last-mile-ops-desk,Done,REQ-11
+Story,REQ-12 Reports and audit,"As a team lead, I want CSV reports and a full audit trail of who did what and when.
+
+Acceptance: test cases TC-MC-07, TC-REP-01, TC-REP-02, TC-REP-03, TC-REP-04 pass.",Medium,last-mile-ops-desk,Done,REQ-12
+Story,REQ-13 Quality,"As a user, I want the app fast, in IST, with clear errors and a clean build.
+
+Acceptance: test cases TC-OV-06, TC-TK-17, TC-BAT-06, TC-ORD-06, TC-NF-01, TC-NF-02, TC-NF-03, TC-NF-04, TC-NF-05, TC-NF-06, TC-NF-07 pass.",Medium,last-mile-ops-desk,Done,REQ-13
+Bug,Running the courier file twice opens a second 'not remitted' ticket for the same order,"Severity: Major. Area: Reconciliation.
+Tickets were created without checking for an open one on the same order and rule. Fix: skip if one exists.
+Full report: qa/bug-reports.md#qa-bug-01",High,last-mile-ops-desk severity-major,Done,QA-BUG-01
+Bug,Invoices already marked as checked carry wrong amounts in the demo data,"Severity: Minor. Area: Seed data.
+Seed gave every invoice a random mistake type. Fix: decided invoices are always exact.
+Full report: qa/bug-reports.md#qa-bug-02",Medium,last-mile-ops-desk severity-minor,Done,QA-BUG-02
+Bug,Overview shows '0 orders placed today' when opened at night,"Severity: Minor. Area: Seed data.
+Seed created orders only between 08:00 and 23:00 IST. Fix: about 12% of orders now fall at night.
+Full report: qa/bug-reports.md#qa-bug-03",Medium,last-mile-ops-desk severity-minor,Done,QA-BUG-03
+Bug,Work queue crashes: 'Only plain objects can be passed to Client Components',"Severity: Critical. Area: Work queue.
+node:sqlite rows have a null prototype. Fix: plain() copy before passing rows to the client.
+Full report: qa/bug-reports.md#qa-bug-04",Highest,last-mile-ops-desk severity-critical,Done,QA-BUG-04
+Bug,"A COD order of ₹78,503 exists although COD is capped at ₹50,000","Severity: Major. Area: Seed data.
+Payment mode chosen before the amount. Fix: amount first, COD above the limit becomes UPI.
+Full report: qa/bug-reports.md#qa-bug-05",High,last-mile-ops-desk severity-major,Done,QA-BUG-05
+Bug,"The 'on-time, previous 7 days' comparison is misleading","Severity: Minor. Area: Overview.
+Undelivered (mostly late) orders were left out of the earlier week. Fix: metric removed.
+Full report: qa/bug-reports.md#qa-bug-06",Medium,last-mile-ops-desk severity-minor,Done,QA-BUG-06
+Bug,Between 00:00 and 05:30 IST every seller-file row is held as 'date in the future',"Severity: Critical. Area: Seller file.
+'Today' was the UTC day. Fix: use the IST calendar day.
+Full report: qa/bug-reports.md#qa-bug-07",Highest,last-mile-ops-desk severity-critical,Done,QA-BUG-07
+Bug,Production build logs server errors on 4 API routes,"Severity: Minor. Area: API.
+Error wrapper caught Next.js internal signals. Fix: unstable_rethrow() first.
+Full report: qa/bug-reports.md#qa-bug-08",Medium,last-mile-ops-desk severity-minor,Done,QA-BUG-08
+Bug,Negative money shown as '₹-487.20',"Severity: Trivial. Area: UI.
+Rupee sign placed before the minus. Fix: sign first, then ₹, then the amount.
+Full report: qa/bug-reports.md#qa-bug-09",Low,last-mile-ops-desk severity-trivial,Done,QA-BUG-09
+Bug,Escalated ticket becomes P1 but keeps its 24-hour deadline,"Severity: Major. Area: Tickets.
+Escalate changed the priority but not due_at. Fix: due = earlier of old due and now + 4 h.
+Full report: qa/bug-reports.md#qa-bug-10",High,last-mile-ops-desk severity-major,Done,QA-BUG-10
+Bug,P3 priority is documented but never used,"Severity: Minor. Area: Rules.
+No rule produced P3. Fix: COD excess paid below ₹10,000 is P3.
+Full report: qa/bug-reports.md#qa-bug-11",Medium,last-mile-ops-desk severity-minor,Done,QA-BUG-11
+Bug,Sample courier file has the UTC date inside but the IST date in its name (00:00-05:30 IST),"Severity: Minor. Area: API.
+sampleRemittanceCsv used the UTC day. Fix: use the IST day. Found by the Postman suite (API-BUG-01).
+Full report: qa/bug-reports.md#qa-bug-12",Medium,last-mile-ops-desk severity-minor,Done,QA-BUG-12
+Bug,A ticket can be assigned to a name that is not on the team,"Severity: Major. Area: Tickets.
+assign accepted any text; then no agent could resolve. Fix: owner must be an agent or the checker. Found by the Postman suite.
+Full report: qa/bug-reports.md#qa-bug-13",High,last-mile-ops-desk severity-major,Done,QA-BUG-13
+Bug,Checker sees an Approve button on her own resolution,"Severity: Minor. Area: UI.
+Button shown for every checker; server refused on click. Fix: hide it and explain. Found by the Selenium suite.
+Full report: qa/bug-reports.md#qa-bug-14",Low,last-mile-ops-desk severity-minor,Done,QA-BUG-14
+Bug,Orders search finds nothing for an AWB or a city,"Severity: Minor. Area: UI.
+The table searched only its columns; AWB and city are not columns. Fix: the table also searches extra fields. Found by manual TC-ORD-03.
+Full report: qa/bug-reports.md#qa-bug-15",Medium,last-mile-ops-desk severity-minor,Done,QA-BUG-15
+Bug,Courier 'paid' a negative amount on a short-paid COD line,"Severity: Major. Area: Reconciliation.
+Generator took up to ₹1,200 off any order; matcher accepted negative or blank amounts. Fix: cap the cut at 40%; refuse bad amounts with 400. Found by manual TC-REC-07.
+Full report: qa/bug-reports.md#qa-bug-16",High,last-mile-ops-desk severity-major,Done,QA-BUG-16
+Bug,Side sheets stuck at 384 px; invoice comparison table cut off,"Severity: Minor. Area: UI.
+The sheet's own side-specific max width (data-[side=right]:sm:max-w-sm) beat the wider width passed in. Fix: pass the width with the same variant. Found by the Selenium widget screenshots.
+Full report: qa/bug-reports.md#qa-bug-17",Medium,last-mile-ops-desk severity-minor,Done,QA-BUG-17

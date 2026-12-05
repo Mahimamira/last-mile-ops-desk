@@ -1,0 +1,19 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Runs top to bottom, one test at a time (the app has one shared database).
+     The reset test is last because it regenerates all demo data. -->
+<suite name="Last Mile Ops Desk - UI suite" verbose="1">
+    <test name="UI tests" preserve-order="true">
+        <classes>
+            <class name="desk.tests.NavigationTest"/>
+            <class name="desk.tests.OverviewTest"/>
+            <class name="desk.tests.QueueTest"/>
+            <class name="desk.tests.TicketLifecycleTest"/>
+            <class name="desk.tests.OrdersTest"/>
+            <class name="desk.tests.UploadTest"/>
+            <class name="desk.tests.DocumentsTest"/>
+            <class name="desk.tests.ReconTest"/>
+            <class name="desk.tests.ReportsTest"/>
+            <class name="desk.tests.SystemActionsTest"/>
+        </classes>
+    </test>
+</suite>

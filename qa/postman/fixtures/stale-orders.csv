@@ -1,0 +1,4 @@
+order_id,order_date,customer_name,city,pincode,category,quantity,unit_price,discount_pct,payment_mode,courier
+ORD-9900001,2025-01-15,Stale Row Test,Chennai,600017,Books,1,499,0,UPI,BlueDart
+ORD-9900002,2025-01-15,Unknown City Test,Atlantis,600017,Books,1,499,0,UPI,BlueDart
+ORD-9900003,2025-01-15,Unknown Courier Test,Pune,411001,Books,1,499,0,UPI,FedEx

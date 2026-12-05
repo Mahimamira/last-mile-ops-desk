@@ -1,0 +1,235 @@
+<html>
+<head>
+<title>TestNG:  UI tests</title>
+<link href="../testng.css" rel="stylesheet" type="text/css" />
+<link href="../my-testng.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+.log { display: none;} 
+.stack-trace { display: none;} 
+</style>
+<script type="text/javascript">
+<!--
+function flip(e) {
+  current = e.style.display;
+  if (current == 'block') {
+    e.style.display = 'none';
+    return 0;
+  }
+  else {
+    e.style.display = 'block';
+    return 1;
+  }
+}
+
+function toggleBox(szDivId, elem, msg1, msg2)
+{
+  var res = -1;  if (document.getElementById) {
+    res = flip(document.getElementById(szDivId));
+  }
+  else if (document.all) {
+    // this is the way old msie versions work
+    res = flip(document.all[szDivId]);
+  }
+  if(elem) {
+    if(res == 0) elem.innerHTML = msg1; else elem.innerHTML = msg2;
+  }
+
+}
+
+function toggleAllBoxes() {
+  if (document.getElementsByTagName) {
+    d = document.getElementsByTagName('div');
+    for (i = 0; i < d.length; i++) {
+      if (d[i].className == 'log') {
+        flip(d[i]);
+      }
+    }
+  }
+}
+
+// -->
+</script>
+
+</head>
+<body>
+<h2 align='center'>UI tests</h2><table border='1' align="center">
+<tr>
+<td>Tests passed/Failed/Skipped:</td><td>31/0/0</td>
+</tr><tr>
+<td>Started on:</td><td>Sat Dec 05 14:40:22 IST 2026</td>
+</tr>
+<tr><td>Total time:</td><td>70 seconds (70489 ms)</td>
+</tr><tr>
+<td>Included groups:</td><td></td>
+</tr><tr>
+<td>Excluded groups:</td><td></td>
+</tr>
+</table><p/>
+<small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-passed'>
+<tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='desk.tests.QueueTest.tabsFilterTicketsAndCountsMatchRows()'><b>tabsFilterTicketsAndCountsMatchRows</b><br>Test class: desk.tests.QueueTest<br>Test method: The count on every tab equals the rows in the table, and each tab only shows its tickets</td>
+<td></td>
+<td>4</td>
+<td>desk.tests.QueueTest@6e0f5f7f</td></tr>
+<tr>
+<td title='desk.tests.TicketLifecycleTest.resolveWithTooShortNoteIsRejected()'><b>resolveWithTooShortNoteIsRejected</b><br>Test class: desk.tests.TicketLifecycleTest<br>Test method: Resolving with a 9-character note is rejected with an error toast; status stays In progress</td>
+<td></td>
+<td>2</td>
+<td>desk.tests.TicketLifecycleTest@2805d709</td></tr>
+<tr>
+<td title='desk.tests.ReportsTest.auditTrailHasRowsAndSearchWorks()'><b>auditTrailHasRowsAndSearchWorks</b><br>Test class: desk.tests.ReportsTest<br>Test method: The audit trail lists actions and can be searched</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.ReportsTest@6253c26</td></tr>
+<tr>
+<td title='desk.tests.OverviewTest.showsEightKpiCardsWithValues()'><b>showsEightKpiCardsWithValues</b><br>Test class: desk.tests.OverviewTest<br>Test method: Overview shows all 8 KPI cards, each with a value</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.OverviewTest@434a63ab</td></tr>
+<tr>
+<td title='desk.tests.QueueTest.openTicketShowsDetailAndHistory()'><b>openTicketShowsDetailAndHistory</b><br>Test class: desk.tests.QueueTest<br>Test method: Clicking a row opens the ticket sheet with details and history</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.QueueTest@6e0f5f7f</td></tr>
+<tr>
+<td title='desk.tests.NavigationTest.sidebarLinkOpensRightPage()'><b>sidebarLinkOpensRightPage</b><br>Test class: desk.tests.NavigationTest<br>Test method: Clicking a sidebar link opens that page with the right title<br>Parameters: orders, /orders, Orders</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.NavigationTest@593aaf41</td></tr>
+<tr>
+<td title='desk.tests.DocumentsTest.runOcrOnPendingInvoice()'><b>runOcrOnPendingInvoice</b><br>Test class: desk.tests.DocumentsTest<br>Test method: Run OCR on a Pending invoice: field comparison appears and the status matches the result</td>
+<td></td>
+<td>2</td>
+<td>desk.tests.DocumentsTest@290222c1</td></tr>
+<tr>
+<td title='desk.tests.TicketLifecycleTest.highValueTicketNeedsCheckerApproval()'><b>highValueTicketNeedsCheckerApproval</b><br>Test class: desk.tests.TicketLifecycleTest<br>Test method: Maker-checker: agent resolves a Rs 10,000+ ticket -> Pending approval; checker approves -> Resolved</td>
+<td></td>
+<td>6</td>
+<td>desk.tests.TicketLifecycleTest@2805d709</td></tr>
+<tr>
+<td title='desk.tests.NavigationTest.sidebarLinkOpensRightPage()'><b>sidebarLinkOpensRightPage</b><br>Test class: desk.tests.NavigationTest<br>Test method: Clicking a sidebar link opens that page with the right title<br>Parameters: reconciliation, /reconciliation, COD reconciliation</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.NavigationTest@593aaf41</td></tr>
+<tr>
+<td title='desk.tests.QueueTest.searchNarrowsTableToOneTicket()'><b>searchNarrowsTableToOneTicket</b><br>Test class: desk.tests.QueueTest<br>Test method: Typing a ticket id in the search box narrows the table to that one ticket</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.QueueTest@6e0f5f7f</td></tr>
+<tr>
+<td title='desk.tests.NavigationTest.sidebarLinkOpensRightPage()'><b>sidebarLinkOpensRightPage</b><br>Test class: desk.tests.NavigationTest<br>Test method: Clicking a sidebar link opens that page with the right title<br>Parameters: queue, /queue, Work queue</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.NavigationTest@593aaf41</td></tr>
+<tr>
+<td title='desk.tests.OverviewTest.attentionTicketLinkOpensTicketSheet()'><b>attentionTicketLinkOpensTicketSheet</b><br>Test class: desk.tests.OverviewTest<br>Test method: A ticket link in 'Needs attention now' opens that ticket in the work queue</td>
+<td></td>
+<td>1</td>
+<td>desk.tests.OverviewTest@434a63ab</td></tr>
+<tr>
+<td title='desk.tests.TicketLifecycleTest.checkerCannotApproveOwnResolution()'><b>checkerCannotApproveOwnResolution</b><br>Test class: desk.tests.TicketLifecycleTest<br>Test method: Nobody approves their own work: a checker who resolved a Rs 10,000+ ticket cannot approve it</td>
+<td></td>
+<td>2</td>
+<td>desk.tests.TicketLifecycleTest@2805d709</td></tr>
+<tr>
+<td title='desk.tests.QueueTest.searchWithNoMatchShowsEmptyState()'><b>searchWithNoMatchShowsEmptyState</b><br>Test class: desk.tests.QueueTest<br>Test method: A search with no match shows the empty message and 0 rows</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.QueueTest@6e0f5f7f</td></tr>
+<tr>
+<td title='desk.tests.ReportsTest.threeDownloadLinksReturnCsv()'><b>threeDownloadLinksReturnCsv</b><br>Test class: desk.tests.ReportsTest<br>Test method: The 3 download links point to CSV reports that return HTTP 200 with a header row</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.ReportsTest@6253c26</td></tr>
+<tr>
+<td title='desk.tests.NavigationTest.sidebarLinkOpensRightPage()'><b>sidebarLinkOpensRightPage</b><br>Test class: desk.tests.NavigationTest<br>Test method: Clicking a sidebar link opens that page with the right title<br>Parameters: insights, /insights, Insights (2025)</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.NavigationTest@593aaf41</td></tr>
+<tr>
+<td title='desk.tests.TicketLifecycleTest.lowValueTicketFullLifeCycle()'><b>lowValueTicketFullLifeCycle</b><br>Test class: desk.tests.TicketLifecycleTest<br>Test method: Assign -> Start -> Resolve with reason and note: a ticket under Rs 10,000 ends Resolved</td>
+<td></td>
+<td>4</td>
+<td>desk.tests.TicketLifecycleTest@2805d709</td></tr>
+<tr>
+<td title='desk.tests.SystemActionsTest.runSlaWatchShowsToast()'><b>runSlaWatchShowsToast</b><br>Test class: desk.tests.SystemActionsTest<br>Test method: Run SLA watch shows a success toast with the counts</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.SystemActionsTest@49049a04</td></tr>
+<tr>
+<td title='desk.tests.OrdersTest.lateOnlyFilterShowsOnlyLateOrders()'><b>lateOnlyFilterShowsOnlyLateOrders</b><br>Test class: desk.tests.OrdersTest<br>Test method: 'Late only' keeps only late orders, and switching it off restores all rows</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.OrdersTest@3ee37e5a</td></tr>
+<tr>
+<td title='desk.tests.NavigationTest.sidebarLinkOpensRightPage()'><b>sidebarLinkOpensRightPage</b><br>Test class: desk.tests.NavigationTest<br>Test method: Clicking a sidebar link opens that page with the right title<br>Parameters: reports, /reports, Reports & audit</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.NavigationTest@593aaf41</td></tr>
+<tr>
+<td title='desk.tests.NavigationTest.sidebarLinkOpensRightPage()'><b>sidebarLinkOpensRightPage</b><br>Test class: desk.tests.NavigationTest<br>Test method: Clicking a sidebar link opens that page with the right title<br>Parameters: upload, /upload, Seller file upload</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.NavigationTest@593aaf41</td></tr>
+<tr>
+<td title='desk.tests.NavigationTest.sidebarLinkOpensRightPage()'><b>sidebarLinkOpensRightPage</b><br>Test class: desk.tests.NavigationTest<br>Test method: Clicking a sidebar link opens that page with the right title<br>Parameters: documents, /documents, Invoice check (OCR)</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.NavigationTest@593aaf41</td></tr>
+<tr>
+<td title='desk.tests.SystemActionsTest.resetDemoDialogCancelThenConfirm()'><b>resetDemoDialogCancelThenConfirm</b><br>Test class: desk.tests.SystemActionsTest<br>Test method: Reset demo asks first: Cancel changes nothing, Reset regenerates the data</td>
+<td></td>
+<td>2</td>
+<td>desk.tests.SystemActionsTest@49049a04</td></tr>
+<tr>
+<td title='desk.tests.UploadTest.saveSampleFileCreatesBatch()'><b>saveSampleFileCreatesBatch</b><br>Test class: desk.tests.UploadTest<br>Test method: Saving the checked file shows a success alert and adds the batch to the list</td>
+<td></td>
+<td>1</td>
+<td>desk.tests.UploadTest@12aba8be</td></tr>
+<tr>
+<td title='desk.tests.QueueTest.kindFilterShowsOnlyThatKind()'><b>kindFilterShowsOnlyThatKind</b><br>Test class: desk.tests.QueueTest<br>Test method: Filtering by kind shows only that kind of ticket</td>
+<td></td>
+<td>2</td>
+<td>desk.tests.QueueTest@6e0f5f7f</td></tr>
+<tr>
+<td title='desk.tests.OrdersTest.courierFilterShowsOnlyThatCourier()'><b>courierFilterShowsOnlyThatCourier</b><br>Test class: desk.tests.OrdersTest<br>Test method: Picking a courier shows only that courier's orders</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.OrdersTest@3ee37e5a</td></tr>
+<tr>
+<td title='desk.tests.ReconTest.matchSampleRemittanceShowsGapsAndTickets()'><b>matchSampleRemittanceShowsGapsAndTickets</b><br>Test class: desk.tests.ReconTest<br>Test method: Matching the sample remittance shows the summary cards and problem lines with ticket links</td>
+<td></td>
+<td>1</td>
+<td>desk.tests.ReconTest@67f639d3</td></tr>
+<tr>
+<td title='desk.tests.OverviewTest.showsAttentionCourierAndTeamTables()'><b>showsAttentionCourierAndTeamTables</b><br>Test class: desk.tests.OverviewTest<br>Test method: Needs-attention, courier scorecard and team tables all have rows</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.OverviewTest@434a63ab</td></tr>
+<tr>
+<td title='desk.tests.OrdersTest.searchByAwbFindsTheOrder()'><b>searchByAwbFindsTheOrder</b><br>Test class: desk.tests.OrdersTest<br>Test method: Searching an AWB finds its order (regression for QA-BUG-15)</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.OrdersTest@3ee37e5a</td></tr>
+<tr>
+<td title='desk.tests.UploadTest.checkSampleFileShowsRuleReport()'><b>checkSampleFileShowsRuleReport</b><br>Test class: desk.tests.UploadTest<br>Test method: Checking today's sample shows 52 rows, 40 accepted, 12 held and every rule R01-R12</td>
+<td></td>
+<td>1</td>
+<td>desk.tests.UploadTest@12aba8be</td></tr>
+<tr>
+<td title='desk.tests.NavigationTest.sidebarLinkOpensRightPage()'><b>sidebarLinkOpensRightPage</b><br>Test class: desk.tests.NavigationTest<br>Test method: Clicking a sidebar link opens that page with the right title<br>Parameters: overview, /, Overview</td>
+<td></td>
+<td>0</td>
+<td>desk.tests.NavigationTest@593aaf41</td></tr>
+</table><p>
+</body>
+</html>
