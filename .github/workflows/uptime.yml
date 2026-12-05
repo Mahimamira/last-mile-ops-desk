@@ -1,0 +1,19 @@
+# Uptime check: every 30 minutes, ask both live sites "are you OK?". If not, GitHub emails you.
+name: Uptime check
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: # adds a "Run workflow" button so you can test it any time
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_URL: https://last-mile-ops-desk-h6nl1f5qz-mahimas-projects-1fbc86ad.vercel.app
+      RENDER_URL: https://last-mile-ops-desk.onrender.com
+    steps:
+      - name: Vercel site
+        run: curl -fsS --retry 3 --retry-delay 10 --max-time 30 "$VERCEL_URL/api/health"
+      - name: Render site (it sleeps when idle, so allow time to wake up)
+        run: curl -fsS --retry 5 --retry-delay 20 --retry-all-errors --max-time 120 "$RENDER_URL/api/health"
