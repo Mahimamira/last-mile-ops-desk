@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  
+    output: "standalone",
   cacheComponents: true,
   // tesseract.js starts a worker thread from its own files, so it must not be bundled.
   serverExternalPackages: ["tesseract.js"],

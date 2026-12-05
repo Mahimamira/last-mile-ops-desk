@@ -1,0 +1,12 @@
+# Start everything with one command:  docker compose up --build
+services:
+  web:
+    build: ./web
+    ports:
+      - "3000:3000"        # your laptop's port 3000 -> the container's port 3000
+    volumes:
+      - opsdata:/data      # the database lives here, so it survives restarts
+    restart: unless-stopped
+
+volumes:
+  opsdata:
