@@ -53,12 +53,16 @@ Test design techniques used:
 
 | Item | Value |
 |---|---|
-| OS | macOS (Apple Silicon) |
+| OS | Windows 11 Home |
 | Browser | Google Chrome (current), headless for Selenium, window 1440 × 900 |
 | App | Next.js 16 dev server on port 3210; production build (`next start`) on 3221 (API suite) and 3222 (UI suite) |
 | Data | SQLite file, freshly seeded before every suite run (`POST /api/system/reset`) |
-| Java / Maven | OpenJDK 21, Maven 3.10, Selenium 4, TestNG 7 |
-| Node | Node 26, Vitest, Newman 6 |
+| Java / Maven | Java 25 (code compiled for Java 21), Maven 3.9.16, Selenium 4.54, TestNG 7.12 |
+| Node | Node 24, Vitest, Newman 6 |
+
+The environment above is the Windows setup. The results recorded on 5 Dec 2026 were run on macOS. On Windows,
+part of the Selenium suite was re-run on 13 Dec 2026 and passed; the Postman and Vitest suites have not been
+re-run there yet.
 
 Each suite gets its own database file, so one suite cannot change the data another suite is checking.
 
